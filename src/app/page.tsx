@@ -1,4 +1,3 @@
-
 "use client";
 
 import { 
@@ -18,9 +17,11 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useState } from "react";
 
 export default function LandingPage() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-legal");
+  const [isFocused, setIsFocused] = useState(false);
 
   return (
     <div className="relative min-h-screen bg-background">
@@ -79,19 +80,31 @@ export default function LandingPage() {
               
               {/* Image-accurate Query Box */}
               <div className="pt-10 w-full max-w-3xl mx-auto">
-                <div className="bg-zinc-900/40 border border-white/5 p-6 md:p-8 rounded-[2.5rem] shadow-2xl backdrop-blur-sm transition-all duration-500 hover:border-primary/20">
-                  <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-3 shadow-inner group transition-all duration-300 hover:border-primary/40">
-                    <div className="size-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground shadow-lg">
+                <div className="bg-zinc-900/40 border border-white/5 p-6 md:p-8 rounded-[2.5rem] shadow-2xl backdrop-blur-sm transition-all duration-500 hover:border-primary/20 group/query">
+                  <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-3 shadow-inner group transition-all duration-500 overflow-hidden">
+                    
+                    {/* Animated Light Lines (Meeting Effect) */}
+                    {isFocused && (
+                      <>
+                        <div className="absolute inset-0 rounded-full border border-zinc-700/80 pointer-events-none z-10 animate-light-1" />
+                        <div className="absolute inset-0 rounded-full border border-zinc-700/80 pointer-events-none z-10 animate-light-2" />
+                        <div className="absolute inset-0 rounded-full ring-2 ring-zinc-800/30 pointer-events-none z-0" />
+                      </>
+                    )}
+
+                    <div className="size-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground shadow-lg z-20">
                       <Sparkles className="size-5" />
                     </div>
                     
                     <input 
                       type="text" 
                       placeholder="Type your legal query...." 
-                      className="flex-1 bg-transparent border-none focus:ring-0 px-4 py-3 text-white text-base md:text-lg placeholder:text-zinc-600 font-light"
+                      onFocus={() => setIsFocused(true)}
+                      onBlur={() => setIsFocused(false)}
+                      className="flex-1 bg-transparent border-none outline-none focus:ring-0 px-4 py-3 text-white text-base md:text-lg placeholder:text-zinc-600 font-light z-20"
                     />
                     
-                    <div className="flex items-center gap-3 pr-2">
+                    <div className="flex items-center gap-3 pr-2 z-20">
                       <button className="text-zinc-500 hover:text-primary transition-colors">
                         <Paperclip className="size-5 md:size-6" />
                       </button>
