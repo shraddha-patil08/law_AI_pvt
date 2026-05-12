@@ -42,7 +42,7 @@ export default function LandingPage() {
 
       {/* Sticky Header */}
       <header className="sticky top-0 z-50 w-full bg-black border-b border-border/50 py-4 shadow-2xl">
-        <div className="container mx-auto px-8 md:px-24 flex justify-between items-center">
+        <div className="container mx-auto px-8 md:px-32 lg:px-48 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2 group">
             <Scale className="size-8 text-primary group-hover:rotate-12 transition-transform" />
             <h1 className="text-2xl font-bold tracking-tight text-white">Nyay<span className="text-primary">Sathi</span></h1>
@@ -67,7 +67,7 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <main className="flex flex-col items-center">
-        <div className="container mx-auto px-8 md:px-24 pt-24 pb-12 flex flex-col items-center">
+        <div className="container mx-auto px-8 md:px-32 lg:px-48 pt-24 pb-12 flex flex-col items-center">
           <div className="max-w-4xl w-full text-center space-y-12">
             <div className="space-y-6 animate-fade-in-up">
               <h2 className="text-5xl md:text-7xl font-bold leading-tight tracking-tighter">
@@ -127,7 +127,7 @@ export default function LandingPage() {
 
         {/* About Section - Full-width highlight */}
         <section id="about" className="w-full bg-zinc-900/50 py-24 mt-24 border-y border-border/50">
-          <div className="container mx-auto px-8 md:px-24">
+          <div className="container mx-auto px-8 md:px-32 lg:px-48">
             <div className="text-center space-y-4 mb-16">
               <h2 className="text-4xl font-bold tracking-tight">Covers Every Area of Indian Law</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg leading-relaxed">
@@ -158,7 +158,7 @@ export default function LandingPage() {
         </section>
 
         {/* Features Section - 2x2 Grid */}
-        <section id="features" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full">
+        <section id="features" className="container mx-auto px-8 md:px-32 lg:px-48 mt-32 text-center space-y-16 w-full">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">What You Can Do with NyaySathi</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Empowering citizens with technology. All accessible in your own language.</p>
@@ -204,7 +204,7 @@ export default function LandingPage() {
 
         {/* How it Works Section - Grey Background */}
         <section id="how-it-works" className="w-full bg-zinc-900/50 py-24 mt-32 border-y border-border/50">
-          <div className="container mx-auto px-8 md:px-24 text-center space-y-16">
+          <div className="container mx-auto px-8 md:px-32 lg:px-48 text-center space-y-16">
             <div className="space-y-4">
               <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Simple steps to access the legal support you need.</p>
@@ -233,7 +233,7 @@ export default function LandingPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="container mx-auto px-8 md:px-24 mt-32 mb-12 text-center space-y-8 w-full">
+        <section className="container mx-auto px-8 md:px-32 lg:px-48 mt-32 mb-12 text-center space-y-8 w-full">
           <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Ask for Free.</span></h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button 
@@ -253,9 +253,9 @@ export default function LandingPage() {
         </section>
       </main>
       
-      {/* Footer - Updated to Grey Background */}
+      {/* Footer - Updated with Separator line */}
       <footer className="bg-zinc-900/50 border-t border-border mt-40 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)]">
-        <div className="container mx-auto px-8 md:px-24 py-20">
+        <div className="container mx-auto px-8 md:px-32 lg:px-48 py-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             <div className="space-y-6">
               <div className="flex items-center gap-2">
@@ -285,7 +285,9 @@ export default function LandingPage() {
             </div>
           </div>
           
-          <div className="border-t border-border/50 mt-20 pt-10 text-center">
+          <div className="mt-20 pt-10 text-center">
+            {/* Horizontal line with spacing */}
+            <div className="w-full h-px bg-border/50 mb-10" />
             <p className="text-sm text-muted-foreground font-light">
               © 2026 NyaySathi. All rights reserved.
             </p>
