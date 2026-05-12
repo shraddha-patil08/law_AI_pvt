@@ -13,15 +13,6 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 export default function LandingPage() {
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,14 +39,12 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background" />
       </div>
 
-      {/* Static/Sticky Header */}
-      <header className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
-        isScrolled ? "bg-muted/95 backdrop-blur-md border-border shadow-md py-3" : "bg-muted/50 backdrop-blur-sm border-transparent py-5"
-      }`}>
-        <div className="container mx-auto px-6 flex justify-between items-center">
+      {/* Sticky Header with Black Background */}
+      <header className="sticky top-0 z-50 w-full bg-black border-b border-border/50 py-4 shadow-2xl">
+        <div className="container mx-auto px-8 md:px-24 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2 group">
             <Scale className="size-8 text-primary group-hover:rotate-12 transition-transform" />
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Nyay<span className="text-primary">Sathi</span></h1>
+            <h1 className="text-2xl font-bold tracking-tight text-white">Nyay<span className="text-primary">Sathi</span></h1>
           </Link>
           
           <nav className="hidden md:flex items-center gap-10">
@@ -77,7 +66,7 @@ export default function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <main className="container mx-auto px-6 pt-24 pb-32 flex flex-col items-center">
+      <main className="container mx-auto px-8 md:px-24 pt-24 pb-32 flex flex-col items-center">
         <div className="max-w-4xl w-full text-center space-y-12">
           <div id="about" className="space-y-6 animate-fade-in-up">
             <h2 className="text-5xl md:text-7xl font-bold leading-tight tracking-tighter">
@@ -179,15 +168,15 @@ export default function LandingPage() {
         </div>
       </main>
       
-      {/* Footer */}
-      <footer className="bg-muted border-t border-border mt-40">
-        <div className="container mx-auto px-6 py-20">
+      {/* Footer with Black Background */}
+      <footer className="bg-black border-t border-border mt-40 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)]">
+        <div className="container mx-auto px-8 md:px-24 py-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {/* Left Column */}
             <div className="space-y-6">
               <div className="flex items-center gap-2">
                 <Scale className="size-8 text-primary" />
-                <span className="text-2xl font-bold">Nyay<span className="text-primary">Sathi</span></span>
+                <span className="text-2xl font-bold text-white">Nyay<span className="text-primary">Sathi</span></span>
               </div>
               <p className="text-muted-foreground text-base font-light leading-relaxed max-w-xs">
                 Understand the law without paying for a lawyer. Empowering citizens with instant AI-driven legal guidance.
@@ -214,7 +203,7 @@ export default function LandingPage() {
             </div>
           </div>
           
-          <div className="border-t border-border mt-20 pt-10 text-center">
+          <div className="border-t border-border/50 mt-20 pt-10 text-center">
             <p className="text-sm text-muted-foreground font-light">
               © 2026 NyaySathi. All rights reserved.
             </p>
