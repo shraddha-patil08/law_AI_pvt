@@ -10,10 +10,10 @@ export default function WelcomePage() {
 
   useEffect(() => {
     setMounted(true);
-    // Optional: redirect back to home after a few seconds
+    // Redirect to dashboard after animation
     const timer = setTimeout(() => {
-      // router.push('/');
-    }, 5000);
+      router.push('/dashboard');
+    }, 2500);
     return () => clearTimeout(timer);
   }, [router]);
 
