@@ -234,14 +234,14 @@ export default function LandingPage() {
 
         {/* CTA Section */}
         <section className="container mx-auto px-8 md:px-32 lg:px-48 mt-32 mb-12 text-center space-y-8 w-full">
-          <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Ask for Free.</span></h2>
+          <div className="space-y-4">
+            <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Ask for Free.</span></h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg leading-relaxed">
+              Don't let legal complexities hold you back. Our AI is trained on Indian laws to provide you with clear, 
+              concise answers instantly. Get the guidance you need without the heavy consultation fees.
+            </p>
+          </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button 
-              size="lg" 
-              className="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-2xl font-bold text-lg shadow-xl w-full sm:w-auto"
-            >
-              Start for Free
-            </Button>
             <Button 
               variant="outline" 
               size="lg" 
