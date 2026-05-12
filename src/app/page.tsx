@@ -5,10 +5,7 @@ import {
   Scale, 
   Gavel, 
   Shield, 
-  Globe, 
-  CheckCircle2, 
   Languages, 
-  Users,
   Paperclip,
   Mic,
   Send,
@@ -16,7 +13,9 @@ import {
   Briefcase,
   Sun,
   Moon,
-  ChevronDown
+  ChevronDown,
+  CheckCircle2,
+  Globe
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -31,7 +30,7 @@ import {
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
 import { useLanguage } from "@/context/language-context";
-import { Language } from "@/lib/translations";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function LandingPage() {
   const { language, setLanguage, t } = useLanguage();
@@ -61,6 +60,29 @@ export default function LandingPage() {
   if (!mounted) {
     return null;
   }
+
+  const aboutCards = [
+    {
+      title: t('about.card1Title'),
+      desc: t('about.card1Desc'),
+      icon: Scale,
+    },
+    {
+      title: t('about.card2Title'),
+      desc: t('about.card2Desc'),
+      icon: BookOpen,
+    },
+    {
+      title: t('about.card4Title'),
+      desc: t('about.card4Desc'),
+      icon: Languages,
+    },
+    {
+      title: t('about.card3Title'),
+      desc: t('about.card3Desc'),
+      icon: CheckCircle2,
+    },
+  ];
 
   return (
     <div className="relative min-h-screen bg-background text-foreground">
@@ -132,7 +154,7 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <main className="flex flex-col items-center">
-        <div className="container mx-auto px-8 md:px-32 lg:px-48 pt-24 pb-12 flex flex-col items-center">
+        <section className="container mx-auto px-8 md:px-32 lg:px-48 pt-24 pb-12 flex flex-col items-center">
           <div className="max-w-4xl w-full text-center space-y-12">
             <div className="space-y-6 animate-fade-in-up">
               <h2 className="text-5xl md:text-7xl font-bold leading-tight tracking-tighter">
@@ -207,13 +229,57 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Other sections removed for brevity in summary, but would normally include translated content */}
+        {/* About Section */}
+        <section id="about" className="container mx-auto px-8 md:px-32 lg:px-48 py-24 space-y-16">
+          <div className="text-center space-y-4 max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+              {t('about.heading')}
+            </h2>
+            <p className="text-muted-foreground text-lg font-light leading-relaxed">
+              {t('about.subtext')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {aboutCards.map((card, idx) => (
+              <Card key={idx} className="bg-card/50 backdrop-blur-sm border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group cursor-default">
+                <CardContent className="p-8 flex flex-col items-center text-center space-y-6">
+                  <div className="size-14 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                    <card.icon className="size-7 text-primary" />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="font-bold text-lg">{card.title}</h3>
+                    <p className="text-sm text-muted-foreground font-light">{card.desc}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="w-full bg-background/50 border-t border-border/50 py-12 mt-24">
+          <div className="container mx-auto px-8 md:px-32 lg:px-48">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+              <div className="flex items-center gap-2">
+                <Scale className="size-6 text-primary" />
+                <span className="text-xl font-bold">Nyay<span className="text-primary">Sathi</span></span>
+              </div>
+              <div className="flex gap-8 text-sm text-muted-foreground">
+                <Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
+                <Link href="#" className="hover:text-primary transition-colors">Terms of Service</Link>
+                <Link href="#" className="hover:text-primary transition-colors">Contact</Link>
+              </div>
+              <p className="text-sm text-muted-foreground font-light">
+                © {new Date().getFullYear()} NyaySathi. All rights reserved.
+              </p>
+            </div>
+          </div>
+        </footer>
       </main>
       
-      {/* Footer code remains mostly same, just ensuring translations for static texts if needed */}
-
       {/* Auth System */}
       <AuthModals isOpen={isAuthOpen} onOpenChange={setIsAuthOpen} />
     </div>

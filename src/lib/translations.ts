@@ -16,6 +16,18 @@ export const translations = {
       placeholder: "Type your legal query....",
       footer: "Free to use. Your conversations are private."
     },
+    about: {
+      heading: "Covers Every Area of Indian Law",
+      subtext: "Whether you're a citizen with a tenant dispute, a startup checking GST compliance, or a lawyer cross-referencing case law, just ask.",
+      card1Title: "All major acts",
+      card1Desc: "Criminal, Tax, IPC, Family",
+      card2Title: "Real case reference",
+      card2Desc: "High court judgements",
+      card3Title: "Free use",
+      card3Desc: "Use it anytime, anywhere freely",
+      card4Title: "Multilingual Support",
+      card4Desc: "English, Hindi & Marathi"
+    },
     dashboard: {
       welcome: "Hey,",
       ready: "Ready to dive in?",
@@ -88,6 +100,18 @@ export const translations = {
       placeholder: "तुमची कायदेशीर विचारणा टाइप करा....",
       footer: "वापरण्यासाठी विनामूल्य. तुमचे संभाषण खाजगी आहेत."
     },
+    about: {
+      heading: "भारतीय कायद्याच्या सर्व क्षेत्रांचा समावेश",
+      subtext: "तुम्ही भाडेकरू विवादासह नागरिक असाल, GST अनुपालनाची तपासणी करणारा स्टार्टअप असाल किंवा केस लॉचा संदर्भ देणारा वकील असाल, फक्त विचारा.",
+      card1Title: "सर्व प्रमुख कायदे",
+      card1Desc: "फौजदारी, कर, IPC, कौटुंबिक",
+      card2Title: "वास्तविक केस संदर्भ",
+      card2Desc: "उच्च न्यायालयाचे निकाल",
+      card3Title: "मोफत वापर",
+      card3Desc: "कधीही, कुठेही मुक्तपणे वापरा",
+      card4Title: "बहुभाषिक समर्थन",
+      card4Desc: "इंग्रजी, हिंदी आणि मराठी"
+    },
     dashboard: {
       welcome: "नमस्कार,",
       ready: "आज काय मदत हवी आहे?",
@@ -159,6 +183,18 @@ export const translations = {
       subtitle: "उन्नत AI के माध्यम से भारतीय कानून का अनुभव करें। प्रत्येक नागरिक के लिए बहुभाषी मार्गदर्शन, केस कानून अनुसंधान और दस्तावेज सारांश।",
       placeholder: "अपनी कानूनी पूछताछ टाइप करें....",
       footer: "उपयोग के लिए नि:शुल्क। आपकी बातचीत निजी है।"
+    },
+    about: {
+      heading: "भारतीय कानून के हर क्षेत्र को कवर करता है",
+      subtext: "चाहे आप किरायेदार विवाद वाले नागरिक हों, GST अनुपालन की जाँच करने वाले स्टार्टअप हों, या केस कानून का संदर्भ देने वाले वकील हों, बस पूछें।",
+      card1Title: "सभी प्रमुख अधिनियम",
+      card1Desc: "आपराधिक, कर, IPC, पारिवारिक",
+      card2Title: "वास्तविक केस संदर्भ",
+      card2Desc: "उच्च न्यायालय के निर्णय",
+      card3Title: "मुफ्त उपयोग",
+      card3Desc: "इसे कभी भी, कहीं भी स्वतंत्र रूप से उपयोग करें",
+      card4Title: "बहुभाषी समर्थन",
+      card4Desc: "अंग्रेजी, हिंदी और मराठी"
     },
     dashboard: {
       welcome: "नमस्ते,",
