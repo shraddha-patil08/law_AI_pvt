@@ -36,13 +36,13 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
 
   // Handle Geolocation for Lawyer Signup
   useEffect(() => {
-    if (view === 'lawyer-signup' && "geolocation" in navigator) {
+    if (view === 'lawyer-signup' && typeof window !== 'undefined' && "geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           setLocation(`${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`);
         },
-        (error) => {
-          console.error("Error fetching location", error);
+        () => {
+          // Gracefully handle location error without triggering console error overlay
           setLocation("Location access denied");
         }
       );
