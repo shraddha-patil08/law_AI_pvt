@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Scale, Gavel, Shield, ArrowRight, BookOpen, Globe, FileText, CheckCircle2 } from "lucide-react";
+import { Scale, Gavel, Shield, ArrowRight, BookOpen, Globe, FileText, CheckCircle2, HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -66,87 +66,122 @@ export default function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <main className="container mx-auto px-8 md:px-24 pt-24 pb-32 flex flex-col items-center">
-        <div className="max-w-4xl w-full text-center space-y-12">
-          <div id="about" className="space-y-6 animate-fade-in-up">
-            <h2 className="text-5xl md:text-7xl font-bold leading-tight tracking-tighter">
-              Justice within <span className="text-primary italic">reach</span>.
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
-              Experience Indian law through advanced AI. Multilingual guidance, 
-              precedent research, and document summaries for every citizen.
-            </p>
-          </div>
+      <main className="flex flex-col items-center">
+        <div className="container mx-auto px-8 md:px-24 pt-24 pb-32 flex flex-col items-center">
+          <div className="max-w-4xl w-full text-center space-y-12">
+            <div id="about" className="space-y-6 animate-fade-in-up">
+              <h2 className="text-5xl md:text-7xl font-bold leading-tight tracking-tighter">
+                Justice within <span className="text-primary italic">reach</span>.
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+                Experience Indian law through advanced AI. Multilingual guidance, 
+                precedent research, and document summaries for every citizen.
+              </p>
+            </div>
 
-          {/* Hero Input Box */}
-          <div className="relative max-w-2xl mx-auto w-full group animate-fade-in-up [animation-delay:200ms]">
-            <form onSubmit={handleSearch} className="relative z-10">
-              <div className="flex items-center p-2 rounded-2xl bg-muted/60 backdrop-blur-xl border border-border group-focus-within:border-primary/50 group-focus-within:ring-4 group-focus-within:ring-primary/10 transition-all duration-500 shadow-2xl">
-                <div className="p-3 text-muted-foreground">
-                  <Globe className="size-5 group-focus-within:text-primary transition-colors" />
+            {/* Hero Input Box */}
+            <div className="relative max-w-2xl mx-auto w-full group animate-fade-in-up [animation-delay:200ms]">
+              <form onSubmit={handleSearch} className="relative z-10">
+                <div className="flex items-center p-2 rounded-2xl bg-muted/60 backdrop-blur-xl border border-border group-focus-within:border-primary/50 group-focus-within:ring-4 group-focus-within:ring-primary/10 transition-all duration-500 shadow-2xl">
+                  <div className="p-3 text-muted-foreground">
+                    <Globe className="size-5 group-focus-within:text-primary transition-colors" />
+                  </div>
+                  <Input 
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Ask any legal question (English, Hindi, Marathi)..."
+                    className="border-none bg-transparent focus-visible:ring-0 text-lg h-14"
+                  />
+                  <Button 
+                    type="submit"
+                    size="icon" 
+                    className="bg-primary hover:bg-primary/90 size-12 rounded-xl flex-shrink-0 group-focus-within:scale-105 transition-transform"
+                  >
+                    <ArrowRight className="size-5" />
+                  </Button>
                 </div>
-                <Input 
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Ask any legal question (English, Hindi, Marathi)..."
-                  className="border-none bg-transparent focus-visible:ring-0 text-lg h-14"
-                />
-                <Button 
-                  type="submit"
-                  size="icon" 
-                  className="bg-primary hover:bg-primary/90 size-12 rounded-xl flex-shrink-0 group-focus-within:scale-105 transition-transform"
-                >
-                  <ArrowRight className="size-5" />
-                </Button>
+              </form>
+              
+              <div className="flex flex-wrap justify-center gap-4 mt-8 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><Shield className="size-3.5 text-primary" /> IPC Expert</span>
+                <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><Scale className="size-3.5 text-primary" /> Family Law</span>
+                <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><BookOpen className="size-3.5 text-primary" /> Tax Codes</span>
               </div>
-            </form>
-            
-            <div className="flex flex-wrap justify-center gap-4 mt-8 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><Shield className="size-3.5 text-primary" /> IPC Expert</span>
-              <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><Scale className="size-3.5 text-primary" /> Family Law</span>
-              <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><BookOpen className="size-3.5 text-primary" /> Tax Codes</span>
             </div>
+          </div>
+
+          {/* Features Grid */}
+          <div id="features" className="grid md:grid-cols-3 gap-8 mt-48 w-full">
+            {[
+              {
+                title: "AI Legal Research",
+                desc: "Deep search into Supreme & High Court precedents using contextual reasoning.",
+                icon: Gavel,
+                delay: "300ms"
+              },
+              {
+                title: "Multilingual AI",
+                desc: "Instant legal advice in Hindi, Marathi, and English with voice output support.",
+                icon: Globe,
+                delay: "400ms"
+              },
+              {
+                title: "Smart OCR Scanner",
+                desc: "Upload complex legal documents and get clear entity-based summaries instantly.",
+                icon: FileText,
+                delay: "500ms"
+              }
+            ].map((feature, idx) => (
+              <div 
+                key={idx}
+                className="p-10 rounded-3xl bg-card border border-border hover:border-primary/40 hover:shadow-[0_20px_40px_-15px_rgba(172,76,39,0.2)] hover:-translate-y-2 transition-all duration-500 group animate-fade-in-up"
+                style={{ animationDelay: feature.delay }}
+              >
+                <div className="size-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-500 text-primary">
+                  <feature.icon className="size-7" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
+                <p className="text-muted-foreground leading-relaxed font-light text-lg">{feature.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Features Grid */}
-        <div id="features" className="grid md:grid-cols-3 gap-8 mt-48 w-full">
-          {[
-            {
-              title: "AI Legal Research",
-              desc: "Deep search into Supreme & High Court precedents using contextual reasoning.",
-              icon: Gavel,
-              delay: "300ms"
-            },
-            {
-              title: "Multilingual AI",
-              desc: "Instant legal advice in Hindi, Marathi, and English with voice output support.",
-              icon: Globe,
-              delay: "400ms"
-            },
-            {
-              title: "Smart OCR Scanner",
-              desc: "Upload complex legal documents and get clear entity-based summaries instantly.",
-              icon: FileText,
-              delay: "500ms"
-            }
-          ].map((feature, idx) => (
-            <div 
-              key={idx}
-              className="p-10 rounded-3xl bg-card border border-border hover:border-primary/40 hover:shadow-[0_20px_40px_-15px_rgba(172,76,39,0.2)] hover:-translate-y-2 transition-all duration-500 group animate-fade-in-up"
-              style={{ animationDelay: feature.delay }}
-            >
-              <div className="size-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-500 text-primary">
-                <feature.icon className="size-7" />
-              </div>
-              <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
-              <p className="text-muted-foreground leading-relaxed font-light text-lg">{feature.desc}</p>
+        {/* About Section - Full-width highlight */}
+        <section className="w-full bg-zinc-900/50 py-24 mt-24 border-y border-border/50">
+          <div className="container mx-auto px-8 md:px-24">
+            <div className="text-center space-y-4 mb-16 animate-fade-in-up">
+              <h2 className="text-4xl font-bold tracking-tight">Covers Every Area of Indian Law</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg leading-relaxed">
+                Whether you're a citizen with a tenant dispute, a startup checking GST compliance, or a lawyer cross-referencing case law, just ask.
+              </p>
             </div>
-          ))}
-        </div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                { title: "All major acts", desc: "Criminal, Tax, IPC, Family", icon: Scale },
+                { title: "Real case reference", desc: "High court judgements", icon: Gavel },
+                { title: "Free use", desc: "Use it anytime, anywhere freely", icon: Shield },
+                { title: "Multilingual", desc: "Guidance in Marathi, Hindi & English", icon: Globe }
+              ].map((card, i) => (
+                <div 
+                  key={i} 
+                  className="p-8 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group cursor-pointer animate-fade-in-up"
+                  style={{ animationDelay: `${i * 100}ms` }}
+                >
+                  <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+                    <card.icon className="size-6 text-primary group-hover:text-white transition-colors" />
+                  </div>
+                  <h4 className="font-bold text-lg mb-2">{card.title}</h4>
+                  <p className="text-sm text-muted-foreground font-light leading-relaxed">{card.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* How it Works Section */}
-        <div id="how-it-works" className="mt-48 text-center space-y-16 w-full animate-fade-in-up">
+        <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-24 text-center space-y-16 w-full animate-fade-in-up">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Simple steps to resolve your legal inquiries efficiently.</p>
