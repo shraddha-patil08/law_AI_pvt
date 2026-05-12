@@ -4,10 +4,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Scale, Search, FileText, MapPin, MessageSquare } from "lucide-react";
+import { Scale, Search, FileText, MapPin } from "lucide-react";
 
 const navItems = [
-  { name: "Legal Chat", href: "/chat", icon: MessageSquare },
   { name: "Research", href: "/research", icon: Search },
   { name: "Scanner", href: "/scanner", icon: FileText },
   { name: "Find Lawyer", href: "/lawyers", icon: MapPin },

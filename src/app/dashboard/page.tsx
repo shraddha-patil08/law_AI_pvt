@@ -10,7 +10,6 @@ import {
   Shield, 
   FileText, 
   MapPin, 
-  MessageSquare, 
   Clock, 
   TrendingUp,
   ArrowUpRight,
@@ -20,13 +19,13 @@ import Link from "next/link";
 
 export default function Dashboard() {
   const stats = [
-    { label: "Active Consultations", value: "3", icon: MessageSquare, color: "text-blue-400" },
+    { label: "Research Queries", value: "3", icon: Search, color: "text-blue-400" },
     { label: "Documents Scanned", value: "12", icon: FileText, color: "text-amber-400" },
     { label: "Judgments Saved", value: "45", icon: Shield, color: "text-primary" },
-    { label: "Case Search Rank", value: "Top 1%", icon: TrendingUp, color: "text-emerald-400" },
+    { label: "Database Coverage", value: "99%", icon: TrendingUp, color: "text-emerald-400" },
   ];
 
-  const recentQueries = [
+  const recentResearch = [
     { title: "Property Dispute (Section 44)", time: "2 hours ago", status: "Resolved" },
     { title: "Tax Filing Guidance for Startups", time: "1 day ago", status: "In Progress" },
     { title: "Child Custody Precedents", time: "3 days ago", status: "Archived" },
@@ -40,12 +39,12 @@ export default function Dashboard() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
           <div>
             <h1 className="text-3xl font-bold mb-2">Legal <span className="text-primary">Dashboard</span></h1>
-            <p className="text-muted-foreground">Welcome back. Your 24/7 AI portal is active.</p>
+            <p className="text-muted-foreground">Welcome back. Your legal portal is active.</p>
           </div>
           <div className="flex gap-4">
-            <Link href="/chat">
+            <Link href="/research">
               <Button className="bg-primary hover:bg-primary/90 text-white shadow-xl flex items-center gap-2">
-                <Plus className="size-4" /> New Inquiry
+                <Plus className="size-4" /> New Research
               </Button>
             </Link>
           </div>
@@ -77,13 +76,13 @@ export default function Dashboard() {
             <Card className="bg-muted/20 border-border">
               <CardHeader className="flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle>Recent Legal Inquiries</CardTitle>
-                  <CardDescription>Track your active and previous conversational flows.</CardDescription>
+                  <CardTitle>Recent Research Inquiries</CardTitle>
+                  <CardDescription>Track your active and previous research workflows.</CardDescription>
                 </div>
                 <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80">View All</Button>
               </CardHeader>
               <CardContent className="space-y-4">
-                {recentQueries.map((query, idx) => (
+                {recentResearch.map((query, idx) => (
                   <div key={idx} className="flex items-center justify-between p-4 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-colors border border-border/50">
                     <div className="flex items-center gap-4">
                       <div className="p-2 rounded-full bg-background border border-border">
@@ -143,19 +142,21 @@ export default function Dashboard() {
           <div className="space-y-8">
             <Card className="bg-muted/30 border-border">
               <CardHeader>
-                <CardTitle className="text-lg">Quick Access AI</CardTitle>
-                <CardDescription>Shortcut to specialized modules.</CardDescription>
+                <CardTitle className="text-lg">Specialized Tools</CardTitle>
+                <CardDescription>Shortcut to AI modules.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 {[
-                  { name: "IPC Guide", icon: Scale },
-                  { name: "Tax Calculator AI", icon: TrendingUp },
-                  { name: "Drafting Tool", icon: FileText },
-                  { name: "Precedent Search", icon: Search },
+                  { name: "IPC Guide", icon: Scale, href: "/research" },
+                  { name: "Tax Context AI", icon: TrendingUp, href: "/research" },
+                  { name: "Scanner Tool", icon: FileText, href: "/scanner" },
+                  { name: "Precedent Search", icon: Search, href: "/research" },
                 ].map((tool, idx) => (
-                  <Button key={idx} variant="ghost" className="w-full justify-start gap-3 hover:bg-secondary/50">
-                    <tool.icon className="size-4 text-highlight" />
-                    <span>{tool.name}</span>
+                  <Button key={idx} variant="ghost" className="w-full justify-start gap-3 hover:bg-secondary/50" asChild>
+                    <Link href={tool.href}>
+                      <tool.icon className="size-4 text-highlight" />
+                      <span>{tool.name}</span>
+                    </Link>
                   </Button>
                 ))}
               </CardContent>
@@ -172,7 +173,7 @@ export default function Dashboard() {
                 <div className="flex items-start gap-4 p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400">
                   <Shield className="size-5 flex-shrink-0 mt-0.5" />
                   <p className="text-xs leading-relaxed font-medium">
-                    New amendment in Section 138 of the Negotiable Instruments Act affects pending disputes. Read brief summary.
+                    New amendment in Section 138 of the Negotiable Instruments Act affects pending disputes.
                   </p>
                 </div>
               </CardContent>

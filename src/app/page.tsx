@@ -8,9 +8,7 @@ import {
   Gavel, 
   Shield, 
   ArrowRight, 
-  BookOpen, 
   Globe, 
-  FileText, 
   CheckCircle2, 
   MessageSquare, 
   Languages, 
@@ -30,7 +28,7 @@ export default function LandingPage() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (query.trim()) {
-      router.push(`/chat?q=${encodeURIComponent(query)}`);
+      router.push(`/research?q=${encodeURIComponent(query)}`);
     }
   };
 
@@ -70,7 +68,7 @@ export default function LandingPage() {
             <Button 
               variant="default" 
               className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8 rounded-xl font-bold" 
-              onClick={() => router.push('/chat')}
+              onClick={() => router.push('/dashboard')}
             >
               Login
             </Button>
@@ -102,7 +100,7 @@ export default function LandingPage() {
                   <Input 
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Ask any legal question (English, Hindi, Marathi)..."
+                    placeholder="Search for legal research or precedents..."
                     className="border-none bg-transparent focus-visible:ring-0 text-lg h-14"
                   />
                   <Button 
@@ -155,31 +153,31 @@ export default function LandingPage() {
         <section id="features" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">What You Can Do with NyaySathi</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">All included free. From chat to document OCR to voice output.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">All included free. From research to document OCR to lawyer search.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {[
               { 
-                title: "AI Legal Chat", 
-                desc: "Chat with AI for instant legal advice in simple language. Navigate complex IPC codes with ease.", 
-                icon: MessageSquare,
+                title: "Legal Research", 
+                desc: "Search and analyze complex legal codes and precedents with AI efficiency.", 
+                icon: Shield,
                 bg: "bg-primary/10"
               },
               { 
                 title: "Multi Language", 
-                desc: "Supports Marathi, English, Hindi – speak naturally in your mother tongue for clear understanding.", 
+                desc: "Supports Marathi, English, Hindi – navigate the law in your mother tongue for clear understanding.", 
                 icon: Languages,
                 bg: "bg-primary/10"
               },
               { 
-                title: "Voice Output", 
-                desc: "Listen to answers with clear text-to-speech, ensuring accessibility for all citizens.", 
-                icon: Volume2,
+                title: "Intelligent Scanner", 
+                desc: "OCR-powered document analysis extracts key entities and summaries from legal files.", 
+                icon: CheckCircle2,
                 bg: "bg-primary/10"
               },
               { 
-                title: "Case Laws & Lawyers", 
-                desc: "Access verified judgments from High Courts and connect with legal experts in your area.", 
+                title: "Verified Lawyers", 
+                desc: "Access judgments and connect with verified legal experts in your immediate area.", 
                 icon: Users,
                 bg: "bg-primary/10"
               }
@@ -200,7 +198,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* How it Works Section - Updated to match card style */}
+        {/* How it Works Section */}
         <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
@@ -208,10 +206,10 @@ export default function LandingPage() {
           </div>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { step: "01", title: "Inquire", desc: "Ask your question in your preferred language.", icon: MessageSquare },
-              { step: "02", title: "Analyze", desc: "Our AI processes IPC, Family, and Tax laws.", icon: Shield },
-              { step: "03", title: "Research", desc: "Relevant judgments are retrieved from database.", icon: Gavel },
-              { step: "04", title: "Guidance", desc: "Get clear, actionable legal advice instantly.", icon: CheckCircle2 }
+              { step: "01", title: "Inquire", desc: "Start a research inquiry or scan a document.", icon: Shield },
+              { step: "02", title: "Analyze", desc: "Our AI processes IPC, Family, and Tax laws.", icon: Gavel },
+              { step: "03", title: "Research", desc: "Relevant judgments are retrieved from database.", icon: Globe },
+              { step: "04", title: "Guidance", desc: "Get clear, actionable legal summaries instantly.", icon: CheckCircle2 }
             ].map((item, i) => (
               <div 
                 key={i} 
@@ -228,14 +226,14 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* New CTA Section */}
+        {/* CTA Section */}
         <section className="container mx-auto px-8 md:px-24 mt-32 mb-12 text-center space-y-8 w-full animate-fade-in-up">
           <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Ask for Free.</span></h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button 
               size="lg" 
               className="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-2xl font-bold text-lg shadow-xl w-full sm:w-auto"
-              onClick={() => router.push('/chat')}
+              onClick={() => router.push('/dashboard')}
             >
               Start Free
             </Button>
@@ -243,7 +241,7 @@ export default function LandingPage() {
               variant="outline" 
               size="lg" 
               className="border-primary/50 text-primary hover:bg-primary/10 px-10 h-14 rounded-2xl font-bold text-lg w-full sm:w-auto"
-              onClick={() => router.push('/chat?q=What are my rights as a tenant in India?')}
+              onClick={() => router.push('/research?q=What are my rights as a tenant in India?')}
             >
               Ask a Sample Question
             </Button>
