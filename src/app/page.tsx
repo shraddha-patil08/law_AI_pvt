@@ -12,7 +12,9 @@ import {
   Mic,
   Send,
   BookOpen,
-  Briefcase
+  Briefcase,
+  Sun,
+  Moon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -23,23 +25,32 @@ import { useState, useEffect } from "react";
 export default function LandingPage() {
   const [isFocused, setIsFocused] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
     setMounted(true);
+    const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' | null;
+    if (savedTheme) {
+      setTheme(savedTheme);
+      document.documentElement.classList.toggle('light', savedTheme === 'light');
+    }
   }, []);
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    document.documentElement.classList.toggle('light', newTheme === 'light');
+  };
 
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-legal");
 
   if (!mounted) {
-    return (
-      <div className="relative min-h-screen bg-background">
-        <div className="fixed inset-0 z-[-1] bg-background" />
-      </div>
-    );
+    return null;
   }
 
   return (
-    <div className="relative min-h-screen bg-background">
+    <div className="relative min-h-screen bg-background text-foreground">
       {/* Fixed Background Image */}
       <div className="fixed inset-0 z-[-1] opacity-20">
         {heroImage && (
@@ -56,11 +67,11 @@ export default function LandingPage() {
       </div>
 
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 w-full bg-black border-b border-border/50 py-4 shadow-2xl">
+      <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border/50 py-4 shadow-2xl">
         <div className="container mx-auto px-8 md:px-32 lg:px-48 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2 group">
             <Scale className="size-8 text-primary group-hover:rotate-12 transition-transform" />
-            <h1 className="text-2xl font-bold tracking-tight text-white">Nyay<span className="text-primary">Sathi</span></h1>
+            <h1 className="text-2xl font-bold tracking-tight">Nyay<span className="text-primary">Sathi</span></h1>
           </Link>
           
           <nav className="hidden md:flex items-center gap-10">
@@ -69,7 +80,15 @@ export default function LandingPage() {
             <Link href="#how-it-works" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors">How it Works?</Link>
           </nav>
 
-          <div className="flex gap-4">
+          <div className="flex items-center gap-4">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              className="rounded-full hover:bg-muted"
+            >
+              {theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}
+            </Button>
             <Button 
               suppressHydrationWarning
               variant="default" 
@@ -96,16 +115,15 @@ export default function LandingPage() {
               
               {/* Animated Glowing Query Box */}
               <div className="pt-10 w-full max-w-3xl mx-auto space-y-8">
-                <div className="glow-border-wrapper rounded-[2.5rem] shadow-2xl backdrop-blur-sm">
-                  <div className="glow-content p-6 md:p-8 rounded-[2.5rem]">
-                    <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-4 shadow-inner group transition-all duration-500 overflow-hidden">
+                <div className="glow-border-wrapper rounded-[2.5rem] shadow-2xl">
+                  <div className="glow-content p-4 md:p-6 rounded-[2.5rem]">
+                    <div className="relative flex items-center bg-background border border-border rounded-full p-2 pl-6 shadow-inner group transition-all duration-500 overflow-hidden">
                       
                       {/* Animated Light Lines on Focus */}
                       {isFocused && (
                         <>
                           <div className="absolute inset-0 rounded-full border border-zinc-500/30 pointer-events-none z-10 animate-light-1" />
                           <div className="absolute inset-0 rounded-full border border-zinc-500/30 pointer-events-none z-10 animate-light-2" />
-                          <div className="absolute inset-0 rounded-full ring-2 ring-zinc-700/20 pointer-events-none z-0" />
                         </>
                       )}
 
@@ -115,17 +133,17 @@ export default function LandingPage() {
                         placeholder="Type your legal query...." 
                         onFocus={() => setIsFocused(true)}
                         onBlur={() => setIsFocused(false)}
-                        className="flex-1 bg-transparent border-none outline-none focus:ring-0 px-4 py-3 text-white text-base md:text-lg placeholder:text-zinc-600 font-light z-20"
+                        className="flex-1 bg-transparent border-none outline-none focus:ring-0 py-3 text-foreground text-base md:text-lg placeholder:text-muted-foreground font-light z-20"
                       />
                       
                       <div className="flex items-center gap-3 pr-2 z-20">
-                        <button suppressHydrationWarning className="text-zinc-500 hover:text-primary transition-colors">
+                        <button suppressHydrationWarning className="text-muted-foreground hover:text-primary transition-colors">
                           <Paperclip className="size-5 md:size-6" />
                         </button>
-                        <button suppressHydrationWarning className="text-zinc-500 hover:text-primary transition-colors">
+                        <button suppressHydrationWarning className="text-muted-foreground hover:text-primary transition-colors">
                           <Mic className="size-5 md:size-6" />
                         </button>
-                        <button suppressHydrationWarning className="bg-primary hover:bg-primary/90 text-black rounded-full h-10 w-10 flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95">
+                        <button suppressHydrationWarning className="bg-primary hover:bg-primary/90 text-white rounded-full h-10 w-10 flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95">
                           <Send className="size-5" />
                         </button>
                       </div>
@@ -144,17 +162,17 @@ export default function LandingPage() {
                   ].map((domain, i) => (
                     <div 
                       key={i} 
-                      className="flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-950/80 border border-white/5 hover:border-primary/40 hover:bg-zinc-900 transition-all cursor-pointer group shadow-lg"
+                      className="flex items-center gap-2 px-4 py-2 rounded-full bg-muted border border-border hover:border-primary/40 hover:bg-muted/80 transition-all cursor-pointer group shadow-sm"
                     >
                       <domain.icon className="size-3.5 text-primary group-hover:scale-110 transition-transform" />
-                      <span className="text-[10px] md:text-xs text-zinc-400 font-medium group-hover:text-zinc-200 transition-colors uppercase tracking-wider">
+                      <span className="text-[10px] md:text-xs text-muted-foreground font-medium group-hover:text-foreground transition-colors uppercase tracking-wider">
                         {domain.name}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <p className="text-sm text-zinc-500 font-light text-center">
+                <p className="text-sm text-muted-foreground font-light text-center">
                   Free to use. Your conversations are private.
                 </p>
               </div>
@@ -163,7 +181,7 @@ export default function LandingPage() {
         </div>
 
         {/* About Section */}
-        <section id="about" className="w-full bg-zinc-900/50 py-24 mt-24 border-y border-border/50">
+        <section id="about" className="w-full bg-muted/50 py-24 mt-24 border-y border-border/50">
           <div className="container mx-auto px-8 md:px-32 lg:px-48">
             <div className="text-center space-y-4 mb-16">
               <h2 className="text-4xl font-bold tracking-tight">Covers Every Area of Indian Law</h2>
@@ -240,7 +258,7 @@ export default function LandingPage() {
         </section>
 
         {/* How it Works Section */}
-        <section id="how-it-works" className="w-full bg-zinc-900/50 py-24 mt-32 border-y border-border/50">
+        <section id="how-it-works" className="w-full bg-muted/50 py-24 mt-32 border-y border-border/50">
           <div className="container mx-auto px-8 md:px-32 lg:px-48 text-center space-y-16">
             <div className="space-y-4">
               <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
@@ -276,6 +294,7 @@ export default function LandingPage() {
             <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg leading-relaxed">
               Don't let legal complexities hold you back. Our AI is trained on Indian laws to provide you with clear, 
               concise answers instantly. Get the guidance you need without the heavy consultation fees.
+              We are dedicated to making justice accessible for everyone, anywhere.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -292,13 +311,13 @@ export default function LandingPage() {
       </main>
       
       {/* Footer */}
-      <footer className="bg-zinc-900/50 border-t border-border mt-40 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)]">
+      <footer className="bg-muted/50 border-t border-border mt-40 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.1)]">
         <div className="container mx-auto px-8 md:px-32 lg:px-48 py-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             <div className="space-y-6">
               <div className="flex items-center gap-2">
                 <Scale className="size-8 text-primary" />
-                <span className="text-2xl font-bold text-white">Nyay<span className="text-primary">Sathi</span></span>
+                <span className="text-2xl font-bold">Nyay<span className="text-primary">Sathi</span></span>
               </div>
               <p className="text-muted-foreground text-base font-light leading-relaxed max-w-xs">
                 Understand the law without paying for a lawyer. Empowering citizens with instant AI-driven legal guidance.
@@ -324,7 +343,7 @@ export default function LandingPage() {
           </div>
           
           <div className="mt-20 pt-10 text-center">
-            <div className="w-full h-px bg-border/50 mb-10" />
+            <div className="mx-auto max-w-6xl h-px bg-border/50 mb-10" />
             <p className="text-sm text-muted-foreground font-light">
               © 2026 NyaySathi. All rights reserved.
             </p>
