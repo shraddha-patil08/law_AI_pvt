@@ -44,6 +44,16 @@ export const translations = {
       card6Title: "Connect with lawyers",
       card6Desc: "Connect with lawyer easily. Reach where you need."
     },
+    howItWorks: {
+      heading: "How It Works?",
+      subtext: "No appointments. No waiting. Works 24/7",
+      step1Title: "Ask Your Question",
+      step1Desc: "Type or speak your legal question in plain language. No jargon needed.",
+      step2Title: "Get AI Analysis",
+      step2Desc: "NyayGuru checks relevant acts, sections, and court judgments for your situation.",
+      step3Title: "Receive Guidance",
+      step3Desc: "You get a clear answer with the exact law sections and what to do next."
+    },
     dashboard: {
       welcome: "Hey,",
       ready: "Ready to dive in?",
@@ -144,6 +154,16 @@ export const translations = {
       card6Title: "वकिलांशी जोडा",
       card6Desc: "वकिलांशी सहज संपर्क साधा. जिथे गरज आहे तिथे पोहोचा."
     },
+    howItWorks: {
+      heading: "हे कसे कार्य करते?",
+      subtext: "अपॉइंटमेंट नाही. वाट पाहणे नाही. २४/७ कार्य करते",
+      step1Title: "तुमचा प्रश्न विचारा",
+      step1Desc: "तुमचा कायदेशीर प्रश्न साध्या भाषेत टाईप करा किंवा बोला. कोणत्याही तांत्रिक शब्दांची गरज नाही.",
+      step2Title: "AI विश्लेषण मिळवा",
+      step2Desc: "न्यायगुरु तुमच्या परिस्थितीसाठी संबंधित कायदे, कलमे आणि न्यायालयाच्या निकालांची तपासणी करतात.",
+      step3Title: "मार्गदर्शन मिळवा",
+      step3Desc: "तुम्हाला नेमक्या कायद्याच्या कलमांसह स्पष्ट उत्तर आणि पुढे काय करावे हे मिळेल."
+    },
     dashboard: {
       welcome: "नमस्कार,",
       ready: "आज काय मदत हवी आहे?",
@@ -243,6 +263,16 @@ export const translations = {
       card5Desc: "अपने स्थान से 25 किमी के दायरे में वकील खोजें।",
       card6Title: "वकीलों से जुड़ें",
       card6Desc: "वकीलों से आसानी से जुड़ें। जहां जरूरत हो वहां पहुंचें।"
+    },
+    howItWorks: {
+      heading: "यह कैसे काम करता है?",
+      subtext: "कोई अपॉइंटमेंट नहीं। कोई इंतज़ार नहीं। 24/7 काम करता है",
+      step1Title: "अपना प्रश्न पूछें",
+      step1Desc: "अपना कानूनी प्रश्न सरल भाषा में टाइप करें या बोलें। किसी जटिल शब्दावली की आवश्यकता नहीं है।",
+      step2Title: "AI विश्लेषण प्राप्त करें",
+      step2Desc: "न्यायगुरु आपकी स्थिति के लिए प्रासंगिक अधिनियमों, धाराओं और अदालती फैसलों की जांच करता है।",
+      step3Title: "मार्गदर्शन प्राप्त करें",
+      step3Desc: "आपको सटीक कानून धाराओं के साथ स्पष्ट उत्तर और आगे क्या करना है, इसकी जानकारी मिलती है।"
     },
     dashboard: {
       welcome: "नमस्ते,",
