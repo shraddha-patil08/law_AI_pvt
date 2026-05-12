@@ -23,6 +23,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+import { useLanguage } from "@/context/language-context";
 
 // Leaflet requires window, so we dynamic import with ssr: false
 const MapContainer = dynamic(() => import('react-leaflet').then(mod => mod.MapContainer), { ssr: false });
@@ -57,18 +58,17 @@ function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: numbe
 }
 
 export default function LawyersPage() {
+  const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [userLocation, setUserLocation] = useState<{ lat: number, lng: number } | null>(null);
   const [selectedDomain, setSelectedDomain] = useState<string>("all");
   const [filteredLawyers, setFilteredLawyers] = useState(MOCK_LAWYERS);
   const [isLocating, setIsLocating] = useState(false);
-  const [L, setL] = useState<any>(null);
 
   useEffect(() => {
     setMounted(true);
     // Client-side leaflet setup for icons
     import('leaflet').then(leaflet => {
-      setL(leaflet);
       // Fix marker icon issue in Next.js
       delete (leaflet.Icon.Default.prototype as any)._getIconUrl;
       leaflet.Icon.Default.mergeOptions({
@@ -151,7 +151,7 @@ export default function LawyersPage() {
                       </div>
                       <div className="space-y-1 text-sm">
                         <p className="flex items-center gap-2 text-muted-foreground">
-                          <Briefcase className="size-3" /> {lawyer.domain} Expert
+                          <Briefcase className="size-3" /> {lawyer.domain} {t('lawyers.expert')}
                         </p>
                         <p className="flex items-center gap-2">
                           <Phone className="size-3" /> {lawyer.contact}
@@ -161,7 +161,7 @@ export default function LawyersPage() {
                         </p>
                       </div>
                       <Button size="sm" className="w-full mt-2 bg-primary hover:bg-primary/90">
-                        Connect Now
+                        {t('lawyers.connect')}
                       </Button>
                     </div>
                   </Popup>
@@ -174,9 +174,9 @@ export default function LawyersPage() {
           <div className="absolute top-6 left-6 z-10 w-full max-w-sm">
             <div className="bg-background/95 backdrop-blur-md border border-border rounded-3xl p-6 shadow-2xl space-y-6">
               <div className="space-y-1">
-                <h2 className="text-xl font-bold tracking-tight">Search nearby lawyers</h2>
+                <h2 className="text-xl font-bold tracking-tight">{t('lawyers.title')}</h2>
                 <p className="text-xs text-muted-foreground font-light leading-relaxed">
-                  Find the nearby lawyer filter by domain, connect easily.
+                  {t('lawyers.subtext')}
                 </p>
               </div>
 
@@ -192,18 +192,18 @@ export default function LawyersPage() {
                   ) : (
                     <Navigation className="size-4 text-primary" />
                   )}
-                  {userLocation ? `Location Set: ${userLocation.lat.toFixed(2)}, ${userLocation.lng.toFixed(2)}` : "Use my current location"}
+                  {userLocation ? `${t('lawyers.locationSet')}: ${userLocation.lat.toFixed(2)}, ${userLocation.lng.toFixed(2)}` : t('lawyers.locationButton')}
                 </Button>
 
                 <div className="grid grid-cols-1 gap-3">
                   <div className="space-y-1.5">
-                    <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground px-1">Select Domain</span>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground px-1">{t('lawyers.selectDomain')}</span>
                     <Select onValueChange={setSelectedDomain} defaultValue="all">
                       <SelectTrigger className="h-11 rounded-xl bg-muted/30 border-border">
-                        <SelectValue placeholder="All Domains" />
+                        <SelectValue placeholder={t('lawyers.allDomains')} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">All Domains</SelectItem>
+                        <SelectItem value="all">{t('lawyers.allDomains')}</SelectItem>
                         {DOMAINS.map(d => (
                           <SelectItem key={d} value={d}>{d}</SelectItem>
                         ))}
@@ -216,14 +216,14 @@ export default function LawyersPage() {
                     className="h-11 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold shadow-lg"
                   >
                     <Search className="size-4 mr-2" />
-                    Search Lawyer
+                    {t('lawyers.searchButton')}
                   </Button>
                 </div>
               </div>
 
               {filteredLawyers.length === 0 && (
                 <div className="pt-2 text-center">
-                  <p className="text-xs text-destructive font-medium">No lawyers found in this range.</p>
+                  <p className="text-xs text-destructive font-medium">{t('lawyers.noResults')}</p>
                 </div>
               )}
             </div>

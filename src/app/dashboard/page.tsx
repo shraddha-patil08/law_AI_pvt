@@ -14,8 +14,10 @@ import {
   Briefcase,
   Gavel
 } from "lucide-react";
+import { useLanguage } from "@/context/language-context";
 
 export default function DashboardPage() {
+  const { t } = useLanguage();
   const [query, setQuery] = useState("");
   const [mounted, setMounted] = useState(false);
 
@@ -36,7 +38,7 @@ export default function DashboardPage() {
             {/* Centered Welcome Message */}
             <div className="text-center">
               <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-                Hey, <span className="text-primary italic">Ready to dive in?</span>
+                {t('dashboard.welcome')} <span className="text-primary italic">{t('dashboard.ready')}</span>
               </h2>
             </div>
 
@@ -47,7 +49,7 @@ export default function DashboardPage() {
                   type="text" 
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Type your legal query...." 
+                  placeholder={t('dashboard.placeholder')} 
                   className="flex-1 bg-transparent border-none outline-none focus:ring-0 py-4 text-foreground text-lg placeholder:text-muted-foreground font-light"
                 />
                 

@@ -39,11 +39,12 @@ import {
   Moon
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/context/language-context";
 
 export function DashboardSidebar() {
   const router = useRouter();
   const pathname = usePathname();
-  const [language, setLanguage] = useState("English");
+  const { language, setLanguage, t } = useLanguage();
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
@@ -97,28 +98,28 @@ export function DashboardSidebar() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton 
-                tooltip="Search Lawyer" 
+                tooltip={t('sidebar.searchLawyer')} 
                 isActive={pathname === '/lawyers'}
                 onClick={() => router.push('/lawyers')}
               >
                 <Search className="size-4" />
-                <span>Search Lawyer</span>
+                <span>{t('sidebar.searchLawyer')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton 
-                tooltip="Chat" 
+                tooltip={t('sidebar.chat')} 
                 isActive={pathname === '/dashboard'}
                 onClick={() => router.push('/dashboard')}
               >
                 <MessageSquare className="size-4" />
-                <span>Chat</span>
+                <span>{t('sidebar.chat')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="New Chat" className="text-primary font-semibold" onClick={() => router.push('/dashboard')}>
+              <SidebarMenuButton tooltip={t('sidebar.newChat')} className="text-primary font-semibold" onClick={() => router.push('/dashboard')}>
                 <Plus className="size-4" />
-                <span>New Chat</span>
+                <span>{t('sidebar.newChat')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -127,11 +128,11 @@ export function DashboardSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center gap-2">
             <History className="size-3" />
-            Chat History
+            {t('sidebar.history')}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <div className="px-4 py-8 text-center">
-              <p className="text-xs text-muted-foreground font-light">No chat history yet</p>
+              <p className="text-xs text-muted-foreground font-light">{t('sidebar.noHistory')}</p>
             </div>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -145,26 +146,26 @@ export function DashboardSidebar() {
                 <User className="size-4 text-primary" />
               </div>
               <div className="flex flex-col items-start">
-                <span className="text-sm font-bold">My Profile</span>
-                <span className="text-[10px] text-muted-foreground">Citizen Account</span>
+                <span className="text-sm font-bold">{t('sidebar.profile')}</span>
+                <span className="text-[10px] text-muted-foreground">{t('sidebar.citizen')}</span>
               </div>
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56" side="right" align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>{t('sidebar.profile')}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="gap-2">
               <UserPen className="size-4" />
-              <span>Edit Profile</span>
+              <span>{t('sidebar.edit')}</span>
             </DropdownMenuItem>
             <DropdownMenuItem className="gap-2" onClick={toggleTheme}>
               {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
-              <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+              <span>{theme === 'dark' ? t('sidebar.lightMode') : t('sidebar.darkMode')}</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="gap-2 text-destructive focus:text-destructive" onClick={handleLogout}>
               <LogOut className="size-4" />
-              <span>Logout</span>
+              <span>{t('sidebar.logout')}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
