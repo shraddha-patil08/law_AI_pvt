@@ -1,7 +1,7 @@
 
 "use client";
 
-import Link from "next/link";
+import Link from "use/navigation";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Scale, Search, FileText, MapPin, MessageSquare } from "lucide-react";
@@ -15,6 +15,9 @@ const navItems = [
 
 export function Navigation() {
   const pathname = usePathname();
+
+  // If we are on the landing page, we don't show the bottom floating nav
+  if (pathname === "/") return null;
 
   return (
     <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 legal-glass rounded-full border border-primary/20 shadow-2xl md:top-6 md:bottom-auto md:w-auto w-[90%] flex justify-around md:gap-8 items-center">
