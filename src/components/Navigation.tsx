@@ -4,10 +4,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Scale, Search, Shield, FileText, MapPin, LayoutDashboard, MessageSquare } from "lucide-react";
+import { Scale, Search, FileText, MapPin, MessageSquare } from "lucide-react";
 
 const navItems = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Legal Chat", href: "/chat", icon: MessageSquare },
   { name: "Research", href: "/research", icon: Search },
   { name: "Scanner", href: "/scanner", icon: FileText },
