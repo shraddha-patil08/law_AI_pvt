@@ -96,7 +96,7 @@ export default function LandingPage() {
               {/* Image-accurate Query Box */}
               <div className="pt-10 w-full max-w-3xl mx-auto">
                 <div className="bg-zinc-900/40 border border-white/5 p-6 md:p-8 rounded-[2.5rem] shadow-2xl backdrop-blur-sm transition-all duration-500 hover:border-primary/20 group/query">
-                  <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-3 shadow-inner group transition-all duration-500 overflow-hidden">
+                  <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-6 shadow-inner group transition-all duration-500 overflow-hidden">
                     
                     {/* Animated Light Lines (Meeting Effect) */}
                     {isFocused && (
@@ -107,10 +107,6 @@ export default function LandingPage() {
                       </>
                     )}
 
-                    <div className="size-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground shadow-lg z-20">
-                      <Sparkles className="size-5" />
-                    </div>
-                    
                     <input 
                       suppressHydrationWarning
                       type="text" 
