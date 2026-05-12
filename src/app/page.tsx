@@ -10,8 +10,7 @@ import {
   Users,
   Paperclip,
   Mic,
-  Send,
-  Sparkles
+  Send
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -93,51 +92,53 @@ export default function LandingPage() {
                 precedent research, and document summaries for every citizen.
               </p>
               
-              {/* Image-accurate Query Box */}
+              {/* Animated Glowing Query Box */}
               <div className="pt-10 w-full max-w-3xl mx-auto">
-                <div className="bg-zinc-900/40 border border-white/5 p-6 md:p-8 rounded-[2.5rem] shadow-2xl backdrop-blur-sm transition-all duration-500 hover:border-primary/20 group/query">
-                  <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-6 shadow-inner group transition-all duration-500 overflow-hidden">
-                    
-                    {/* Animated Light Lines (Meeting Effect) */}
-                    {isFocused && (
-                      <>
-                        <div className="absolute inset-0 rounded-full border border-zinc-700/80 pointer-events-none z-10 animate-light-1" />
-                        <div className="absolute inset-0 rounded-full border border-zinc-700/80 pointer-events-none z-10 animate-light-2" />
-                        <div className="absolute inset-0 rounded-full ring-2 ring-zinc-800/30 pointer-events-none z-0" />
-                      </>
-                    )}
+                <div className="glow-border-wrapper rounded-[2.5rem] shadow-2xl backdrop-blur-sm">
+                  <div className="glow-content p-6 md:p-8 rounded-[2.5rem]">
+                    <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-4 shadow-inner group transition-all duration-500 overflow-hidden">
+                      
+                      {/* Animated Light Lines on Focus */}
+                      {isFocused && (
+                        <>
+                          <div className="absolute inset-0 rounded-full border border-zinc-500/30 pointer-events-none z-10 animate-light-1" />
+                          <div className="absolute inset-0 rounded-full border border-zinc-500/30 pointer-events-none z-10 animate-light-2" />
+                          <div className="absolute inset-0 rounded-full ring-2 ring-zinc-700/20 pointer-events-none z-0" />
+                        </>
+                      )}
 
-                    <input 
-                      suppressHydrationWarning
-                      type="text" 
-                      placeholder="Type your legal query...." 
-                      onFocus={() => setIsFocused(true)}
-                      onBlur={() => setIsFocused(false)}
-                      className="flex-1 bg-transparent border-none outline-none focus:ring-0 px-4 py-3 text-white text-base md:text-lg placeholder:text-zinc-600 font-light z-20"
-                    />
-                    
-                    <div className="flex items-center gap-3 pr-2 z-20">
-                      <button suppressHydrationWarning className="text-zinc-500 hover:text-primary transition-colors">
-                        <Paperclip className="size-5 md:size-6" />
-                      </button>
-                      <button suppressHydrationWarning className="text-zinc-500 hover:text-primary transition-colors">
-                        <Mic className="size-5 md:size-6" />
-                      </button>
-                      <button suppressHydrationWarning className="bg-primary hover:bg-primary/90 text-black rounded-full h-10 w-10 flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95">
-                        <Send className="size-5" />
-                      </button>
+                      <input 
+                        suppressHydrationWarning
+                        type="text" 
+                        placeholder="Type your legal query...." 
+                        onFocus={() => setIsFocused(true)}
+                        onBlur={() => setIsFocused(false)}
+                        className="flex-1 bg-transparent border-none outline-none focus:ring-0 px-4 py-3 text-white text-base md:text-lg placeholder:text-zinc-600 font-light z-20"
+                      />
+                      
+                      <div className="flex items-center gap-3 pr-2 z-20">
+                        <button suppressHydrationWarning className="text-zinc-500 hover:text-primary transition-colors">
+                          <Paperclip className="size-5 md:size-6" />
+                        </button>
+                        <button suppressHydrationWarning className="text-zinc-500 hover:text-primary transition-colors">
+                          <Mic className="size-5 md:size-6" />
+                        </button>
+                        <button suppressHydrationWarning className="bg-primary hover:bg-primary/90 text-black rounded-full h-10 w-10 flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95">
+                          <Send className="size-5" />
+                        </button>
+                      </div>
                     </div>
+                    <p className="mt-4 text-sm text-zinc-500 font-light text-center">
+                      Free to use. Your conversations are private.
+                    </p>
                   </div>
-                  <p className="mt-4 text-sm text-zinc-500 font-light text-center">
-                    Free to use. Your conversations are private.
-                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* About Section - Full-width highlight */}
+        {/* About Section */}
         <section id="about" className="w-full bg-zinc-900/50 py-24 mt-24 border-y border-border/50">
           <div className="container mx-auto px-8 md:px-32 lg:px-48">
             <div className="text-center space-y-4 mb-16">
@@ -169,7 +170,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Features Section - 2x2 Grid */}
+        {/* Features Section */}
         <section id="features" className="container mx-auto px-8 md:px-32 lg:px-48 mt-32 text-center space-y-16 w-full">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">What You Can Do with NyaySathi</h2>
@@ -214,7 +215,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* How it Works Section - Grey Background */}
+        {/* How it Works Section */}
         <section id="how-it-works" className="w-full bg-zinc-900/50 py-24 mt-32 border-y border-border/50">
           <div className="container mx-auto px-8 md:px-32 lg:px-48 text-center space-y-16">
             <div className="space-y-4">
@@ -266,7 +267,7 @@ export default function LandingPage() {
         </section>
       </main>
       
-      {/* Footer - Updated with Separator line */}
+      {/* Footer */}
       <footer className="bg-zinc-900/50 border-t border-border mt-40 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)]">
         <div className="container mx-auto px-8 md:px-32 lg:px-48 py-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
@@ -299,7 +300,6 @@ export default function LandingPage() {
           </div>
           
           <div className="mt-20 pt-10 text-center">
-            {/* Horizontal line with spacing */}
             <div className="w-full h-px bg-border/50 mb-10" />
             <p className="text-sm text-muted-foreground font-light">
               © 2026 NyaySathi. All rights reserved.
