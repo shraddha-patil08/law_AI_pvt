@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -57,7 +56,10 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[450px] p-0 overflow-hidden border-border bg-background shadow-2xl transition-all duration-300">
+      <DialogContent className={cn(
+        "p-0 overflow-hidden border-border bg-background shadow-2xl transition-all duration-300 ease-in-out",
+        view === 'lawyer-signup' ? "sm:max-w-[650px]" : "sm:max-w-[450px]"
+      )}>
         <div className="p-8">
           {view === 'login' && (
             <div className="space-y-6 animate-in fade-in zoom-in duration-300">
