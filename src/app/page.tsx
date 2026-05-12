@@ -387,6 +387,28 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* CTA Section */}
+        <section className="w-full bg-black py-24 border-b border-border/50 text-white">
+          <div className="container mx-auto px-8 md:px-32 lg:px-48 text-center space-y-10">
+            <div className="space-y-4 max-w-3xl mx-auto">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+                {t('cta.heading')}
+              </h2>
+              <p className="text-zinc-400 text-lg font-light leading-relaxed">
+                {t('cta.subtext')}
+              </p>
+            </div>
+            <Button 
+              suppressHydrationWarning
+              variant="default" 
+              className="bg-primary hover:bg-primary/90 text-white shadow-lg px-12 h-14 rounded-xl font-bold text-lg transition-transform hover:scale-105 active:scale-95" 
+              onClick={() => setIsAuthOpen(true)}
+            >
+              {t('cta.button')}
+            </Button>
+          </div>
+        </section>
+
         {/* Footer */}
         <footer className="w-full bg-background/50 border-t border-border/50 py-12">
           <div className="container mx-auto px-8 md:px-32 lg:px-48">

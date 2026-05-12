@@ -54,6 +54,11 @@ export const translations = {
       step3Title: "Receive Guidance",
       step3Desc: "You get a clear answer with the exact law sections and what to do next."
     },
+    cta: {
+      heading: "Have a Legal Query? Ask for Free.",
+      subtext: "Our AI-powered assistant provides instant, accurate legal insights based on Indian laws and precedents. Simplify your legal journey today.",
+      button: "Ask a Sample Question"
+    },
     dashboard: {
       welcome: "Hey,",
       ready: "Ready to dive in?",
@@ -164,6 +169,11 @@ export const translations = {
       step3Title: "मार्गदर्शन मिळवा",
       step3Desc: "तुम्हाला नेमक्या कायद्याच्या कलमांसह स्पष्ट उत्तर आणि पुढे काय करावे हे मिळेल."
     },
+    cta: {
+      heading: "कायदेशीर विचारणा आहे? विनामूल्य विचारा.",
+      subtext: "आमचे AI-सक्षम सहाय्यक भारतीय कायदे आणि पूर्वाश्रमीच्या निकालांवर आधारित त्वरित, अचूक कायदेशीर माहिती प्रदान करते. तुमचा कायदेशीर प्रवास आजच सोपा करा.",
+      button: "नमुना प्रश्न विचारा"
+    },
     dashboard: {
       welcome: "नमस्कार,",
       ready: "आज काय मदत हवी आहे?",
@@ -273,6 +283,11 @@ export const translations = {
       step2Desc: "न्यायगुरु आपकी स्थिति के लिए प्रासंगिक अधिनियमों, धाराओं और अदालती फैसलों की जांच करता है।",
       step3Title: "मार्गदर्शन प्राप्त करें",
       step3Desc: "आपको सटीक कानून धाराओं के साथ स्पष्ट उत्तर और आगे क्या करना है, इसकी जानकारी मिलती है।"
+    },
+    cta: {
+      heading: "कानूनी पूछताछ है? मुफ्त में पूछें।",
+      subtext: "हमारा AI-आधारित सहायक आपको भारतीय कानूनों और मिसालों के आधार पर तुरंत और सटीक कानूनी मार्गदर्शन प्रदान करता है। आज ही अपनी कानूनी यात्रा को सरल बनाएं।",
+      button: "एक नमूना प्रश्न पूछें"
     },
     dashboard: {
       welcome: "नमस्ते,",
