@@ -1,4 +1,3 @@
-
 "use client";
 
 import { 
@@ -232,30 +231,32 @@ export default function LandingPage() {
         </section>
 
         {/* About Section */}
-        <section id="about" className="container mx-auto px-8 md:px-32 lg:px-48 py-24 space-y-16">
-          <div className="text-center space-y-4 max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-              {t('about.heading')}
-            </h2>
-            <p className="text-muted-foreground text-lg font-light leading-relaxed">
-              {t('about.subtext')}
-            </p>
-          </div>
+        <section id="about" className="w-full bg-muted/40 py-24 border-y border-border/50">
+          <div className="container mx-auto px-8 md:px-32 lg:px-48 space-y-16">
+            <div className="text-center space-y-4 max-w-3xl mx-auto">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+                {t('about.heading')}
+              </h2>
+              <p className="text-muted-foreground text-lg font-light leading-relaxed">
+                {t('about.subtext')}
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {aboutCards.map((card, idx) => (
-              <Card key={idx} className="bg-card/50 backdrop-blur-sm border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group cursor-default">
-                <CardContent className="p-8 flex flex-col items-center text-center space-y-6">
-                  <div className="size-14 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                    <card.icon className="size-7 text-primary" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-bold text-lg">{card.title}</h3>
-                    <p className="text-sm text-muted-foreground font-light">{card.desc}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {aboutCards.map((card, idx) => (
+                <Card key={idx} className="bg-card/50 backdrop-blur-sm border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group cursor-default">
+                  <CardContent className="p-8 flex flex-col items-center text-center space-y-6">
+                    <div className="size-14 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                      <card.icon className="size-7 text-primary" />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="font-bold text-lg">{card.title}</h3>
+                      <p className="text-sm text-muted-foreground font-light">{card.desc}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </section>
 
