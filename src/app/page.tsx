@@ -1,8 +1,6 @@
 
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { 
   Scale, 
   Gavel, 
@@ -14,22 +12,11 @@ import {
   Users 
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function LandingPage() {
-  const router = useRouter();
-  const [query, setQuery] = useState("");
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (query.trim()) {
-      router.push(`/research?q=${encodeURIComponent(query)}`);
-    }
-  };
-
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-legal");
 
   return (
@@ -43,6 +30,7 @@ export default function LandingPage() {
             fill 
             className="object-cover"
             priority
+            data-ai-hint="legal justice"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background" />
@@ -66,9 +54,8 @@ export default function LandingPage() {
             <Button 
               variant="default" 
               className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8 rounded-xl font-bold" 
-              onClick={() => router.push('/research')}
             >
-              Login
+              Get Started
             </Button>
           </div>
         </div>
@@ -78,7 +65,7 @@ export default function LandingPage() {
       <main className="flex flex-col items-center">
         <div className="container mx-auto px-8 md:px-24 pt-24 pb-12 flex flex-col items-center">
           <div className="max-w-4xl w-full text-center space-y-12">
-            <div id="about" className="space-y-6 animate-fade-in-up">
+            <div className="space-y-6 animate-fade-in-up">
               <h2 className="text-5xl md:text-7xl font-bold leading-tight tracking-tighter">
                 Justice within <span className="text-primary italic">reach</span>.
               </h2>
@@ -86,36 +73,17 @@ export default function LandingPage() {
                 Experience Indian law through advanced AI. Multilingual guidance, 
                 precedent research, and document summaries for every citizen.
               </p>
-            </div>
-
-            {/* Hero Input Box */}
-            <div className="relative max-w-2xl mx-auto w-full group animate-fade-in-up [animation-delay:200ms]">
-              <form onSubmit={handleSearch} className="relative z-10">
-                <div className="flex items-center p-2 rounded-2xl bg-muted/60 backdrop-blur-xl border border-border group-focus-within:border-primary/50 group-focus-within:ring-4 group-focus-within:ring-primary/10 transition-all duration-500 shadow-2xl">
-                  <div className="p-3 text-muted-foreground">
-                    <Globe className="size-5 group-focus-within:text-primary transition-colors" />
-                  </div>
-                  <Input 
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search for legal research or precedents..."
-                    className="border-none bg-transparent focus-visible:ring-0 text-lg h-14"
-                  />
-                  <Button 
-                    type="submit"
-                    size="icon" 
-                    className="bg-primary hover:bg-primary/90 size-12 rounded-xl flex-shrink-0 group-focus-within:scale-105 transition-transform"
-                  >
-                    <ArrowRight className="size-5" />
-                  </Button>
-                </div>
-              </form>
+              <div className="pt-6">
+                <Button size="lg" className="rounded-2xl px-10 h-14 text-lg font-bold shadow-2xl">
+                  Learn More <ArrowRight className="ml-2 size-5" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
 
         {/* About Section - Full-width highlight */}
-        <section className="w-full bg-zinc-900/50 py-24 mt-24 border-y border-border/50">
+        <section id="about" className="w-full bg-zinc-900/50 py-24 mt-24 border-y border-border/50">
           <div className="container mx-auto px-8 md:px-24">
             <div className="text-center space-y-4 mb-16 animate-fade-in-up">
               <h2 className="text-4xl font-bold tracking-tight">Covers Every Area of Indian Law</h2>
@@ -151,40 +119,36 @@ export default function LandingPage() {
         <section id="features" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">What You Can Do with NyaySathi</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">All included free. From research to document OCR to lawyer search.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Empowering citizens with technology. All accessible in your own language.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {[
               { 
-                title: "Legal Research", 
-                desc: "Search and analyze complex legal codes and precedents with AI efficiency.", 
-                icon: Shield,
-                bg: "bg-primary/10"
+                title: "Legal Guidance", 
+                desc: "Get instant AI-driven answers to your legal questions about IPC and Family Law.", 
+                icon: Shield
               },
               { 
                 title: "Multi Language", 
-                desc: "Supports Marathi, English, Hindi – navigate the law in your mother tongue for clear understanding.", 
-                icon: Languages,
-                bg: "bg-primary/10"
+                desc: "Navigate the law in Marathi, Hindi, or English for complete clarity and confidence.", 
+                icon: Languages
               },
               { 
-                title: "Intelligent Scanner", 
-                desc: "OCR-powered document analysis extracts key entities and summaries from legal files.", 
-                icon: CheckCircle2,
-                bg: "bg-primary/10"
+                title: "Document Analysis", 
+                desc: "Scan and summarize complex legal documents using advanced AI vision and OCR.", 
+                icon: CheckCircle2
               },
               { 
-                title: "Verified Lawyers", 
-                desc: "Access judgments and connect with verified legal experts in your immediate area.", 
-                icon: Users,
-                bg: "bg-primary/10"
+                title: "Verified Directory", 
+                desc: "Connect with verified legal professionals in your immediate geographical vicinity.", 
+                icon: Users
               }
             ].map((feature, i) => (
               <div 
                 key={i} 
                 className="p-10 rounded-3xl bg-card border border-border hover:border-primary/30 hover:shadow-[0_20px_40px_-15px_rgba(172,76,39,0.15)] hover:-translate-y-2 transition-all duration-300 group text-left flex flex-col items-start gap-4"
               >
-                <div className={`size-14 rounded-2xl ${feature.bg} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                <div className={`size-14 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform`}>
                   <feature.icon className="size-7 text-primary" />
                 </div>
                 <div className="space-y-3">
@@ -200,14 +164,14 @@ export default function LandingPage() {
         <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Simple steps to resolve your legal inquiries efficiently.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Simple steps to access the legal support you need.</p>
           </div>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { step: "01", title: "Inquire", desc: "Start a research inquiry or scan a document.", icon: Shield },
-              { step: "02", title: "Analyze", desc: "Our AI processes IPC, Family, and Tax laws.", icon: Gavel },
-              { step: "03", title: "Research", desc: "Relevant judgments are retrieved from database.", icon: Globe },
-              { step: "04", title: "Guidance", desc: "Get clear, actionable legal summaries instantly.", icon: CheckCircle2 }
+              { step: "01", title: "Inquire", desc: "Present your query or upload a legal document.", icon: Shield },
+              { step: "02", title: "Process", desc: "AI analyzes Indian laws and case precedents.", icon: Gavel },
+              { step: "03", title: "Translate", desc: "Insights are translated into your mother tongue.", icon: Globe },
+              { step: "04", title: "Resolve", desc: "Receive clear guidance for your next steps.", icon: CheckCircle2 }
             ].map((item, i) => (
               <div 
                 key={i} 
@@ -226,22 +190,20 @@ export default function LandingPage() {
 
         {/* CTA Section */}
         <section className="container mx-auto px-8 md:px-24 mt-32 mb-12 text-center space-y-8 w-full animate-fade-in-up">
-          <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Ask for Free.</span></h2>
+          <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Consult Today.</span></h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button 
               size="lg" 
               className="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-2xl font-bold text-lg shadow-xl w-full sm:w-auto"
-              onClick={() => router.push('/research')}
             >
-              Start Free
+              Start for Free
             </Button>
             <Button 
               variant="outline" 
               size="lg" 
               className="border-primary/50 text-primary hover:bg-primary/10 px-10 h-14 rounded-2xl font-bold text-lg w-full sm:w-auto"
-              onClick={() => router.push('/research?q=What are my rights as a tenant in India?')}
             >
-              Ask a Sample Question
+              Contact Us
             </Button>
           </div>
         </section>
