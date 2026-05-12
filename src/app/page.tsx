@@ -253,8 +253,8 @@ export default function LandingPage() {
         </section>
       </main>
       
-      {/* Footer */}
-      <footer className="bg-black border-t border-border mt-40 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)]">
+      {/* Footer - Updated to Grey Background */}
+      <footer className="bg-zinc-900/50 border-t border-border mt-40 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)]">
         <div className="container mx-auto px-8 md:px-24 py-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             <div className="space-y-6">
