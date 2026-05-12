@@ -1,7 +1,7 @@
 
 "use client";
 
-import Link from "use/navigation";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Scale, Search, FileText, MapPin, MessageSquare } from "lucide-react";
