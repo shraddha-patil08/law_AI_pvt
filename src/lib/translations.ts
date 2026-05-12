@@ -28,6 +28,22 @@ export const translations = {
       card4Title: "Multilingual Support",
       card4Desc: "English, Hindi & Marathi"
     },
+    features: {
+      heading: "What You Can Do with NyaySathi",
+      subtext: "All included free. From chat to document OCR to voice output.",
+      card1Title: "AI Legal Chat",
+      card1Desc: "Chat with AI for instant legal advice in simple language.",
+      card2Title: "Multi Language",
+      card2Desc: "Supports Marathi, English, Hindi – speak naturally.",
+      card3Title: "Voice Output",
+      card3Desc: "Listen to answers with clear text-to-speech.",
+      card4Title: "Case Laws",
+      card4Desc: "Access judgments and legal precedents.",
+      card5Title: "Search Nearby Lawyer",
+      card5Desc: "Search lawyer in the radius of 25km from your location.",
+      card6Title: "Connect with lawyers",
+      card6Desc: "Connect with lawyer easily. Reach where you need."
+    },
     dashboard: {
       welcome: "Hey,",
       ready: "Ready to dive in?",
@@ -111,6 +127,22 @@ export const translations = {
       card3Desc: "कधीही, कुठेही मुक्तपणे वापरा",
       card4Title: "बहुभाषिक समर्थन",
       card4Desc: "इंग्रजी, हिंदी आणि मराठी"
+    },
+    features: {
+      heading: "न्यायसाथी सोबत तुम्ही काय करू शकता",
+      subtext: "सर्व विनामूल्य समाविष्ट. चॅटपासून व्हॉइस आउटपुटपर्यंत.",
+      card1Title: "AI कायदेशीर चॅट",
+      card1Desc: "सोप्या भाषेत त्वरित कायदेशीर सल्ल्यासाठी AI शी चॅट करा.",
+      card2Title: "बहुभाषिक",
+      card2Desc: "मराठी, इंग्रजी, हिंदीला समर्थन देते - नैसर्गिकरित्या बोला.",
+      card3Title: "व्हॉइस आउटपुट",
+      card3Desc: "स्पष्ट मजकूर-ते-उच्चार सह उत्तरे ऐका.",
+      card4Title: "केस कायदे",
+      card4Desc: "न्यायालयाच्या निकालांमध्ये प्रवेश करा.",
+      card5Title: "जवळपासचे वकील शोधा",
+      card5Desc: "तुमच्या ठिकाणापासून २५ किमीच्या परिघात वकील शोधा.",
+      card6Title: "वकिलांशी जोडा",
+      card6Desc: "वकिलांशी सहज संपर्क साधा. जिथे गरज आहे तिथे पोहोचा."
     },
     dashboard: {
       welcome: "नमस्कार,",
@@ -196,6 +228,22 @@ export const translations = {
       card4Title: "बहुभाषी समर्थन",
       card4Desc: "अंग्रेजी, हिंदी और मराठी"
     },
+    features: {
+      heading: "न्यायसाथी के साथ आप क्या कर सकते हैं",
+      subtext: "सब कुछ मुफ्त में शामिल। चैट से लेकर वॉइस आउटपुट तक।",
+      card1Title: "AI कानूनी चैट",
+      card1Desc: "सरल भाषा में त्वरित कानूनी सलाह के लिए AI से चैट करें।",
+      card2Title: "बहुभाषी",
+      card2Desc: "मराठी, अंग्रेजी, हिंदी का समर्थन करता है - स्वाभाविक रूप से बोलें।",
+      card3Title: "वॉइस आउटपुट",
+      card3Desc: "स्पष्ट टेक्स्ट-टू-स्पीच के साथ उत्तर सुनें।",
+      card4Title: "केस कानून",
+      card4Desc: "अदालती फैसलों और कानूनी मिसालों तक पहुंचें।",
+      card5Title: "निकटतम वकील खोजें",
+      card5Desc: "अपने स्थान से 25 किमी के दायरे में वकील खोजें।",
+      card6Title: "वकीलों से जुड़ें",
+      card6Desc: "वकीलों से आसानी से जुड़ें। जहां जरूरत हो वहां पहुंचें।"
+    },
     dashboard: {
       welcome: "नमस्ते,",
       ready: "क्या आप तैयार हैं?",
@@ -247,7 +295,7 @@ export const translations = {
       loginHere: "यहाँ लॉगिन करें",
       createLawyer: "वकील खाता बनाएँ",
       registerLawyer: "एक सत्यापित कानूनी पेशेवर के रूप में पंजीकरण करें.",
-      fullName: "पूरा नाम",
+      fullName: "पूरी नाम",
       domain: "डोमेन",
       lawyerId: "वकील आईडी",
       location: "स्थान",

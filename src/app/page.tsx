@@ -1,3 +1,4 @@
+
 "use client";
 
 import { 
@@ -14,7 +15,11 @@ import {
   Moon,
   ChevronDown,
   CheckCircle2,
-  Globe
+  Globe,
+  MessageSquare,
+  Volume2,
+  MapPin,
+  Users
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -80,6 +85,39 @@ export default function LandingPage() {
       title: t('about.card3Title'),
       desc: t('about.card3Desc'),
       icon: CheckCircle2,
+    },
+  ];
+
+  const featureCards = [
+    {
+      title: t('features.card1Title'),
+      desc: t('features.card1Desc'),
+      icon: MessageSquare,
+    },
+    {
+      title: t('features.card2Title'),
+      desc: t('features.card2Desc'),
+      icon: Globe,
+    },
+    {
+      title: t('features.card3Title'),
+      desc: t('features.card3Desc'),
+      icon: Volume2,
+    },
+    {
+      title: t('features.card4Title'),
+      desc: t('features.card4Desc'),
+      icon: Gavel,
+    },
+    {
+      title: t('features.card5Title'),
+      desc: t('features.card5Desc'),
+      icon: MapPin,
+    },
+    {
+      title: t('features.card6Title'),
+      desc: t('features.card6Desc'),
+      icon: Users,
     },
   ];
 
@@ -252,6 +290,36 @@ export default function LandingPage() {
                     <div className="space-y-2">
                       <h3 className="font-bold text-lg">{card.title}</h3>
                       <p className="text-sm text-muted-foreground font-light">{card.desc}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section id="features" className="w-full bg-black py-24 border-b border-border/50 text-white">
+          <div className="container mx-auto px-8 md:px-32 lg:px-48 space-y-16">
+            <div className="text-center space-y-4 max-w-3xl mx-auto">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+                {t('features.heading')}
+              </h2>
+              <p className="text-zinc-400 text-lg font-light leading-relaxed">
+                {t('features.subtext')}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {featureCards.map((card, idx) => (
+                <Card key={idx} className="bg-zinc-900/50 backdrop-blur-sm border-zinc-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl group cursor-default">
+                  <CardContent className="p-8 flex flex-col items-start space-y-6">
+                    <div className="size-12 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                      <card.icon className="size-6 text-primary" />
+                    </div>
+                    <div className="space-y-3">
+                      <h3 className="font-bold text-xl text-white">{card.title}</h3>
+                      <p className="text-sm text-zinc-400 font-light leading-relaxed">{card.desc}</p>
                     </div>
                   </CardContent>
                 </Card>
