@@ -1,4 +1,3 @@
-
 export type Language = 'English' | 'Marathi' | 'Hindi';
 
 export const translations = {
@@ -72,7 +71,10 @@ export const translations = {
       legal: "Legal",
       privacy: "Privacy Policy",
       terms: "Terms of Service",
-      rights: "All rights reserved."
+      rights: "All rights reserved.",
+      contact: "Contact",
+      chat: "Quick Chat",
+      location: "Maharashtra"
     },
     dashboard: {
       welcome: "Hey,",
@@ -202,7 +204,10 @@ export const translations = {
       legal: "कायदेशीर",
       privacy: "गोपनीयता धोरण",
       terms: "वापराच्या अटी",
-      rights: "सर्व हक्क राखीव."
+      rights: "सर्व हक्क राखीव.",
+      contact: "संपर्क",
+      chat: "त्वरीत चॅट",
+      location: "महाराष्ट्र"
     },
     dashboard: {
       welcome: "नमस्कार,",
@@ -332,7 +337,10 @@ export const translations = {
       legal: "कानूनी",
       privacy: "गोपनीयता नीति",
       terms: "सेवा की शर्तें",
-      rights: "सर्वाधिकार सुरक्षित।"
+      rights: "सर्वाधिकार सुरक्षित।",
+      contact: "संपर्क",
+      chat: "त्वरित चैट",
+      location: "महाराष्ट्र"
     },
     dashboard: {
       welcome: "नमस्ते,",

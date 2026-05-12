@@ -1,4 +1,3 @@
-
 "use client";
 
 import { 
@@ -22,7 +21,9 @@ import {
   Users,
   Search,
   Zap,
-  HelpCircle
+  HelpCircle,
+  Mail,
+  Phone
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -441,8 +442,8 @@ export default function LandingPage() {
         {/* Footer */}
         <footer className="w-full bg-muted/40 py-16 border-t border-border/50">
           <div className="container mx-auto px-8 md:px-32 lg:px-48">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 pb-12">
-              {/* Left Column */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 md:gap-8 pb-12">
+              {/* Logo Column */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <Scale className="size-8 text-primary" />
@@ -453,7 +454,7 @@ export default function LandingPage() {
                 </p>
               </div>
 
-              {/* Middle Column */}
+              {/* Navigate Column */}
               <div className="space-y-4">
                 <h4 className="font-bold text-lg">{t('footer.navigate')}</h4>
                 <nav className="flex flex-col gap-3">
@@ -463,7 +464,7 @@ export default function LandingPage() {
                 </nav>
               </div>
 
-              {/* Right Column */}
+              {/* Legal Column */}
               <div className="space-y-4">
                 <h4 className="font-bold text-lg">{t('footer.legal')}</h4>
                 <nav className="flex flex-col gap-3">
@@ -471,10 +472,29 @@ export default function LandingPage() {
                   <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t('footer.terms')}</Link>
                 </nav>
               </div>
+
+              {/* Contact Column */}
+              <div className="space-y-4">
+                <h4 className="font-bold text-lg">{t('footer.contact')}</h4>
+                <nav className="flex flex-col gap-3">
+                  <a href="mailto:nyaysathi@.in" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+                    <Mail className="size-4" /> nyaysathi@.in
+                  </a>
+                  <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Phone className="size-4" /> +91 **********
+                  </p>
+                  <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <MapPin className="size-4" /> {t('footer.location')}
+                  </p>
+                  <button className="text-sm text-primary font-semibold hover:underline text-left">
+                    {t('footer.chat')}
+                  </button>
+                </nav>
+              </div>
             </div>
 
             {/* Horizontal Line */}
-            <div className="w-full h-px bg-border/40 my-8" />
+            <div className="w-full h-px bg-border/40 my-8 px-4 md:px-0" />
 
             {/* Bottom Section */}
             <div className="text-center">
