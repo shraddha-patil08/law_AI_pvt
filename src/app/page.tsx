@@ -179,8 +179,47 @@ export default function LandingPage() {
         </div>
       </main>
       
-      <footer className="container mx-auto px-6 py-12 border-t border-border/50 text-center">
-        <p className="text-sm text-muted-foreground opacity-60">© 2024 NyaySathi AI. Designed for Bharat. Your Digital Legal Companion.</p>
+      {/* Footer */}
+      <footer className="bg-muted/30 border-t border-border mt-40">
+        <div className="container mx-auto px-6 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {/* Left Column */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Scale className="size-6 text-primary" />
+                <span className="text-xl font-bold">Nyay<span className="text-primary">Sathi</span></span>
+              </div>
+              <p className="text-muted-foreground text-sm font-light leading-relaxed max-w-xs">
+                Understand the law without paying for a lawyer. Empowering citizens with instant AI-driven legal guidance.
+              </p>
+            </div>
+
+            {/* Middle Column */}
+            <div className="space-y-4">
+              <h4 className="font-bold text-sm uppercase tracking-widest text-primary">Navigate:</h4>
+              <nav className="flex flex-col gap-2">
+                <Link href="#about" className="text-muted-foreground hover:text-primary transition-colors text-sm">About us</Link>
+                <Link href="#features" className="text-muted-foreground hover:text-primary transition-colors text-sm">Features</Link>
+                <Link href="#how-it-works" className="text-muted-foreground hover:text-primary transition-colors text-sm">How it works?</Link>
+              </nav>
+            </div>
+
+            {/* Right Column */}
+            <div className="space-y-4">
+              <h4 className="font-bold text-sm uppercase tracking-widest text-primary">Legal</h4>
+              <nav className="flex flex-col gap-2">
+                <Link href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">Privacy Policy</Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">Terms of Service</Link>
+              </nav>
+            </div>
+          </div>
+          
+          <div className="border-t border-border mt-16 pt-8 text-center">
+            <p className="text-xs text-muted-foreground font-light">
+              © 2026 NyaySathi. All rights reserved.
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   );
