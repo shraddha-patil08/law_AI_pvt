@@ -10,7 +10,9 @@ import {
   Users,
   Paperclip,
   Mic,
-  Send
+  Send,
+  BookOpen,
+  Briefcase
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -93,7 +95,7 @@ export default function LandingPage() {
               </p>
               
               {/* Animated Glowing Query Box */}
-              <div className="pt-10 w-full max-w-3xl mx-auto">
+              <div className="pt-10 w-full max-w-3xl mx-auto space-y-8">
                 <div className="glow-border-wrapper rounded-[2.5rem] shadow-2xl backdrop-blur-sm">
                   <div className="glow-content p-6 md:p-8 rounded-[2.5rem]">
                     <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-4 shadow-inner group transition-all duration-500 overflow-hidden">
@@ -128,11 +130,33 @@ export default function LandingPage() {
                         </button>
                       </div>
                     </div>
-                    <p className="mt-4 text-sm text-zinc-500 font-light text-center">
-                      Free to use. Your conversations are private.
-                    </p>
                   </div>
                 </div>
+
+                {/* Legal Domain Badges */}
+                <div className="flex flex-wrap justify-center gap-3 md:gap-4 animate-fade-in-up delay-200">
+                  {[
+                    { name: "IPC Expert", icon: Shield },
+                    { name: "Family Law", icon: Scale },
+                    { name: "Tax Codes", icon: BookOpen },
+                    { name: "Civil Law", icon: Briefcase },
+                    { name: "Criminal", icon: Gavel }
+                  ].map((domain, i) => (
+                    <div 
+                      key={i} 
+                      className="flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-950/80 border border-white/5 hover:border-primary/40 hover:bg-zinc-900 transition-all cursor-pointer group shadow-lg"
+                    >
+                      <domain.icon className="size-3.5 text-primary group-hover:scale-110 transition-transform" />
+                      <span className="text-[10px] md:text-xs text-zinc-400 font-medium group-hover:text-zinc-200 transition-colors uppercase tracking-wider">
+                        {domain.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="text-sm text-zinc-500 font-light text-center">
+                  Free to use. Your conversations are private.
+                </p>
               </div>
             </div>
           </div>
