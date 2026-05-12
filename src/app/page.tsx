@@ -1,9 +1,22 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Scale, Gavel, Shield, ArrowRight, BookOpen, Globe, FileText, CheckCircle2, HeartHandshake } from "lucide-react";
+import { 
+  Scale, 
+  Gavel, 
+  Shield, 
+  ArrowRight, 
+  BookOpen, 
+  Globe, 
+  FileText, 
+  CheckCircle2, 
+  MessageSquare, 
+  Languages, 
+  Volume2, 
+  Users 
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -67,7 +80,7 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <main className="flex flex-col items-center">
-        <div className="container mx-auto px-8 md:px-24 pt-24 pb-32 flex flex-col items-center">
+        <div className="container mx-auto px-8 md:px-24 pt-24 pb-12 flex flex-col items-center">
           <div className="max-w-4xl w-full text-center space-y-12">
             <div id="about" className="space-y-6 animate-fade-in-up">
               <h2 className="text-5xl md:text-7xl font-bold leading-tight tracking-tighter">
@@ -109,42 +122,6 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
-
-          {/* Features Grid */}
-          <div id="features" className="grid md:grid-cols-3 gap-8 mt-48 w-full">
-            {[
-              {
-                title: "AI Legal Research",
-                desc: "Deep search into Supreme & High Court precedents using contextual reasoning.",
-                icon: Gavel,
-                delay: "300ms"
-              },
-              {
-                title: "Multilingual AI",
-                desc: "Instant legal advice in Hindi, Marathi, and English with voice output support.",
-                icon: Globe,
-                delay: "400ms"
-              },
-              {
-                title: "Smart OCR Scanner",
-                desc: "Upload complex legal documents and get clear entity-based summaries instantly.",
-                icon: FileText,
-                delay: "500ms"
-              }
-            ].map((feature, idx) => (
-              <div 
-                key={idx}
-                className="p-10 rounded-3xl bg-card border border-border hover:border-primary/40 hover:shadow-[0_20px_40px_-15px_rgba(172,76,39,0.2)] hover:-translate-y-2 transition-all duration-500 group animate-fade-in-up"
-                style={{ animationDelay: feature.delay }}
-              >
-                <div className="size-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-500 text-primary">
-                  <feature.icon className="size-7" />
-                </div>
-                <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed font-light text-lg">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* About Section - Full-width highlight */}
@@ -180,15 +157,66 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Features Section */}
+        <section id="features" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
+          <div className="space-y-4">
+            <h2 className="text-4xl font-bold tracking-tight">What You Can Do with NyaySathi</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">All included free. From chat to document OCR to voice output.</p>
+          </div>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              { 
+                title: "AI Legal Chat", 
+                desc: "Chat with AI for instant legal advice in simple language.", 
+                icon: MessageSquare,
+                color: "text-blue-400",
+                bg: "bg-blue-500/10"
+              },
+              { 
+                title: "Multi Language", 
+                desc: "Supports Marathi, English, Hindi – speak naturally.", 
+                icon: Languages,
+                color: "text-blue-400",
+                bg: "bg-blue-500/10"
+              },
+              { 
+                title: "Voice Output", 
+                desc: "Listen to answers with clear text-to-speech.", 
+                icon: Volume2,
+                color: "text-blue-400",
+                bg: "bg-blue-500/10"
+              },
+              { 
+                title: "Case Laws & Lawyers", 
+                desc: "Access judgments + connect with nearby lawyers.", 
+                icon: Users,
+                color: "text-blue-400",
+                bg: "bg-blue-500/10"
+              }
+            ].map((feature, i) => (
+              <div 
+                key={i} 
+                className="p-8 rounded-2xl bg-card border border-border hover:border-blue-400/30 hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.1)] hover:-translate-y-2 transition-all duration-300 group text-left"
+              >
+                <div className={`size-12 rounded-xl ${feature.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                  <feature.icon className={`size-6 ${feature.color}`} />
+                </div>
+                <h4 className="font-bold text-xl mb-3">{feature.title}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed font-light">{feature.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* How it Works Section */}
-        <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-24 text-center space-y-16 w-full animate-fade-in-up">
+        <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Simple steps to resolve your legal inquiries efficiently.</p>
           </div>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { step: "01", title: "Inquire", desc: "Ask your question in your preferred language.", icon: MessageCircle },
+              { step: "01", title: "Inquire", desc: "Ask your question in your preferred language.", icon: MessageSquare },
               { step: "02", title: "Analyze", desc: "Our AI processes IPC, Family, and Tax laws.", icon: Shield },
               { step: "03", title: "Research", desc: "Relevant judgments are retrieved from database.", icon: Gavel },
               { step: "04", title: "Guidance", desc: "Get clear, actionable legal advice instantly.", icon: CheckCircle2 }
@@ -248,18 +276,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
-const MessageCircle = ({ className }: { className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
-    className={className}
-  >
-    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-  </svg>
-);
