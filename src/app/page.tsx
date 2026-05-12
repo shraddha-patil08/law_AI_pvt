@@ -12,7 +12,7 @@ import {
   Paperclip,
   Mic,
   Send,
-  ArrowRight
+  Sparkles
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -77,26 +77,35 @@ export default function LandingPage() {
                 precedent research, and document summaries for every citizen.
               </p>
               
-              {/* Interactive Query Box */}
-              <div className="pt-10 w-full max-w-3xl mx-auto relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-primary/40 to-accent/40 rounded-3xl blur opacity-20 group-hover:opacity-100 transition duration-500"></div>
-                <div className="relative flex items-center bg-zinc-950/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-2 shadow-2xl transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_0_40px_rgba(172,76,39,0.25)]">
-                  <input 
-                    type="text" 
-                    placeholder="Ask about Indian law (e.g., Section 498A, Property rights)..." 
-                    className="flex-1 bg-transparent border-none focus:ring-0 px-6 py-4 text-white text-lg placeholder:text-zinc-500 font-light"
-                  />
-                  <div className="flex items-center gap-1 pr-2">
-                    <Button variant="ghost" size="icon" className="text-zinc-500 hover:text-primary hover:bg-white/5 rounded-xl transition-colors">
-                      <Paperclip className="size-5" />
-                    </Button>
-                    <Button variant="ghost" size="icon" className="text-zinc-500 hover:text-primary hover:bg-white/5 rounded-xl transition-colors">
-                      <Mic className="size-5" />
-                    </Button>
-                    <Button size="icon" className="bg-primary hover:bg-primary/90 text-white rounded-xl h-12 w-12 ml-2 shadow-lg hover:scale-105 transition-all active:scale-95">
-                      <Send className="size-5" />
-                    </Button>
+              {/* Image-accurate Query Box */}
+              <div className="pt-10 w-full max-w-3xl mx-auto">
+                <div className="bg-zinc-900/40 border border-white/5 p-6 md:p-8 rounded-[2.5rem] shadow-2xl backdrop-blur-sm transition-all duration-500 hover:border-primary/20">
+                  <div className="relative flex items-center bg-zinc-950/60 border border-white/10 rounded-full p-2 pl-3 shadow-inner group transition-all duration-300 hover:border-primary/40">
+                    <div className="size-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground shadow-lg">
+                      <Sparkles className="size-5" />
+                    </div>
+                    
+                    <input 
+                      type="text" 
+                      placeholder="Type your legal query...." 
+                      className="flex-1 bg-transparent border-none focus:ring-0 px-4 py-3 text-white text-base md:text-lg placeholder:text-zinc-600 font-light"
+                    />
+                    
+                    <div className="flex items-center gap-3 pr-2">
+                      <button className="text-zinc-500 hover:text-primary transition-colors">
+                        <Paperclip className="size-5 md:size-6" />
+                      </button>
+                      <button className="text-zinc-500 hover:text-primary transition-colors">
+                        <Mic className="size-5 md:size-6" />
+                      </button>
+                      <button className="bg-primary hover:bg-primary/90 text-black rounded-full h-10 w-10 flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95">
+                        <Send className="size-5" />
+                      </button>
+                    </div>
                   </div>
+                  <p className="mt-4 text-sm text-zinc-500 font-light text-center">
+                    Free to use. Your conversations are private.
+                  </p>
                 </div>
               </div>
             </div>
@@ -106,7 +115,7 @@ export default function LandingPage() {
         {/* About Section - Full-width highlight */}
         <section id="about" className="w-full bg-zinc-900/50 py-24 mt-24 border-y border-border/50">
           <div className="container mx-auto px-8 md:px-24">
-            <div className="text-center space-y-4 mb-16 animate-fade-in-up">
+            <div className="text-center space-y-4 mb-16">
               <h2 className="text-4xl font-bold tracking-tight">Covers Every Area of Indian Law</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg leading-relaxed">
                 Whether you're a citizen with a tenant dispute, a startup checking GST compliance, or a lawyer cross-referencing case law, just ask.
@@ -122,8 +131,7 @@ export default function LandingPage() {
               ].map((card, i) => (
                 <div 
                   key={i} 
-                  className="p-8 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group cursor-pointer animate-fade-in-up"
-                  style={{ animationDelay: `${i * 100}ms` }}
+                  className="p-8 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group cursor-pointer"
                 >
                   <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
                     <card.icon className="size-6 text-primary group-hover:text-white transition-colors" />
@@ -137,7 +145,7 @@ export default function LandingPage() {
         </section>
 
         {/* Features Section - 2x2 Grid */}
-        <section id="features" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
+        <section id="features" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">What You Can Do with NyaySathi</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Empowering citizens with technology. All accessible in your own language.</p>
@@ -182,7 +190,7 @@ export default function LandingPage() {
         </section>
 
         {/* How it Works Section */}
-        <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
+        <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Simple steps to access the legal support you need.</p>
@@ -210,7 +218,7 @@ export default function LandingPage() {
         </div>
 
         {/* CTA Section */}
-        <section className="container mx-auto px-8 md:px-24 mt-32 mb-12 text-center space-y-8 w-full animate-fade-in-up">
+        <section className="container mx-auto px-8 md:px-24 mt-32 mb-12 text-center space-y-8 w-full">
           <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Ask for Free.</span></h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button 
