@@ -1,0 +1,279 @@
+
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogDescription 
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { User, Briefcase, Mail, Lock, MapPin, UserCheck, ShieldCheck } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type AuthView = 'login' | 'type-selection' | 'citizen-signup' | 'lawyer-signup';
+
+interface AuthModalsProps {
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  defaultView?: AuthView;
+}
+
+export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: AuthModalsProps) {
+  const [view, setView] = useState<AuthView>(defaultView);
+  const [location, setLocation] = useState('');
+  const router = useRouter();
+
+  // Reset view when opening
+  useEffect(() => {
+    if (isOpen) setView(defaultView);
+  }, [isOpen, defaultView]);
+
+  // Handle Geolocation for Lawyer Signup
+  useEffect(() => {
+    if (view === 'lawyer-signup' && "geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setLocation(`${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`);
+        },
+        (error) => {
+          console.error("Error fetching location", error);
+          setLocation("Location access denied");
+        }
+      );
+    }
+  }, [view]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onOpenChange(false);
+    router.push('/welcome');
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[450px] p-0 overflow-hidden border-border bg-background shadow-2xl transition-all duration-300">
+        <div className="p-8">
+          {view === 'login' && (
+            <div className="space-y-6 animate-in fade-in zoom-in duration-300">
+              <DialogHeader>
+                <DialogTitle className="text-3xl font-bold tracking-tight">Login</DialogTitle>
+                <DialogDescription className="text-muted-foreground">
+                  Welcome back to NyaySathi.
+                </DialogDescription>
+              </DialogHeader>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email ID</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="email" type="email" placeholder="name@example.com" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="password" type="password" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <Button type="submit" className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-lg">
+                  Login
+                </Button>
+              </form>
+              <div className="text-center pt-4">
+                <p className="text-sm text-muted-foreground">
+                  Don't have an account?{" "}
+                  <button 
+                    onClick={() => setView('type-selection')}
+                    className="text-primary font-semibold hover:underline"
+                  >
+                    Create account here
+                  </button>
+                </p>
+              </div>
+            </div>
+          )}
+
+          {view === 'type-selection' && (
+            <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-300">
+              <DialogHeader>
+                <DialogTitle className="text-3xl font-bold tracking-tight text-center">Who are you?</DialogTitle>
+                <DialogDescription className="text-center text-muted-foreground">
+                  Choose your account type to continue
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid grid-cols-2 gap-4">
+                <button 
+                  onClick={() => setView('citizen-signup')}
+                  className="group flex flex-col items-center gap-4 p-8 rounded-2xl border border-border bg-card hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+                >
+                  <div className="size-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <User className="size-8 text-primary" />
+                  </div>
+                  <span className="font-bold text-lg">Citizen</span>
+                </button>
+                <button 
+                  onClick={() => setView('lawyer-signup')}
+                  className="group flex flex-col items-center gap-4 p-8 rounded-2xl border border-border bg-card hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+                >
+                  <div className="size-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Briefcase className="size-8 text-primary" />
+                  </div>
+                  <span className="font-bold text-lg">Lawyer</span>
+                </button>
+              </div>
+              <div className="text-center">
+                <button 
+                  onClick={() => setView('login')}
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Back to login
+                </button>
+              </div>
+            </div>
+          )}
+
+          {view === 'citizen-signup' && (
+            <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-300">
+              <DialogHeader>
+                <DialogTitle className="text-3xl font-bold tracking-tight">Create Citizen Account</DialogTitle>
+                <DialogDescription className="text-muted-foreground">
+                  Join NyaySathi for instant legal guidance.
+                </DialogDescription>
+              </DialogHeader>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="citizen-email">Email ID</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="citizen-email" type="email" placeholder="name@example.com" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="citizen-password">Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="citizen-password" type="password" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="citizen-repassword">Re-enter Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="citizen-repassword" type="password" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <Button type="submit" className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-lg">
+                  Create Account
+                </Button>
+              </form>
+              <div className="text-center pt-4">
+                <p className="text-sm text-muted-foreground">
+                  Already have an account?{" "}
+                  <button 
+                    onClick={() => setView('login')}
+                    className="text-primary font-semibold hover:underline"
+                  >
+                    Login here
+                  </button>
+                </p>
+              </div>
+            </div>
+          )}
+
+          {view === 'lawyer-signup' && (
+            <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-300 max-h-[80vh] overflow-y-auto pr-2 custom-scrollbar">
+              <DialogHeader>
+                <DialogTitle className="text-3xl font-bold tracking-tight">Create Lawyer Account</DialogTitle>
+                <DialogDescription className="text-muted-foreground">
+                  Register as a verified legal professional.
+                </DialogDescription>
+              </DialogHeader>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="full-name">Full Name</Label>
+                  <div className="relative">
+                    <UserCheck className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="full-name" type="text" placeholder="Adv. John Doe" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="lawyer-email">Email ID</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="lawyer-email" type="email" placeholder="name@example.com" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="domain">Domain</Label>
+                    <div className="relative">
+                      <Briefcase className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                      <Input id="domain" type="text" placeholder="Criminal" className="pl-10 h-12 rounded-xl" required />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="lawyer-id">Lawyer ID</Label>
+                    <div className="relative">
+                      <ShieldCheck className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                      <Input id="lawyer-id" type="text" placeholder="BAR-12345" className="pl-10 h-12 rounded-xl" required />
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="location">Location</Label>
+                  <div className="relative">
+                    <MapPin className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input 
+                      id="location" 
+                      type="text" 
+                      value={location} 
+                      onChange={(e) => setLocation(e.target.value)}
+                      placeholder="Fetching coordinates..." 
+                      className="pl-10 h-12 rounded-xl bg-muted/50" 
+                      required 
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="lawyer-password">Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="lawyer-password" type="password" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="lawyer-repassword">Re-enter Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-3 size-4 text-muted-foreground" />
+                    <Input id="lawyer-repassword" type="password" className="pl-10 h-12 rounded-xl" required />
+                  </div>
+                </div>
+                <Button type="submit" className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-lg">
+                  Create Account
+                </Button>
+              </form>
+              <div className="text-center pt-4">
+                <p className="text-sm text-muted-foreground">
+                  Already have an account?{" "}
+                  <button 
+                    onClick={() => setView('login')}
+                    className="text-primary font-semibold hover:underline"
+                  >
+                    Login here
+                  </button>
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

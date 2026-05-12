@@ -1,3 +1,4 @@
+
 "use client";
 
 import { 
@@ -21,11 +22,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useState, useEffect } from "react";
+import { AuthModals } from "@/components/AuthModals";
 
 export default function LandingPage() {
   const [isFocused, setIsFocused] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -93,6 +96,7 @@ export default function LandingPage() {
               suppressHydrationWarning
               variant="default" 
               className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8 rounded-xl font-bold" 
+              onClick={() => setIsAuthOpen(true)}
             >
               Login
             </Button>
@@ -303,6 +307,7 @@ export default function LandingPage() {
               variant="outline" 
               size="lg" 
               className="border-primary/50 text-primary hover:bg-primary/10 px-10 h-14 rounded-2xl font-bold text-lg w-full sm:w-auto"
+              onClick={() => setIsAuthOpen(true)}
             >
               Ask a Sample Question
             </Button>
@@ -350,6 +355,9 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* Auth System */}
+      <AuthModals isOpen={isAuthOpen} onOpenChange={setIsAuthOpen} />
     </div>
   );
 }
