@@ -59,6 +59,14 @@ export const translations = {
       subtext: "Our AI-powered assistant provides instant, accurate legal insights based on Indian laws and precedents. Simplify your legal journey today.",
       button: "Ask a Sample Question"
     },
+    footer: {
+      tagline: "Understand the law without paying for a lawyer.",
+      navigate: "Navigate:",
+      legal: "Legal",
+      privacy: "Privacy Policy",
+      terms: "Terms of Service",
+      rights: "All rights reserved."
+    },
     dashboard: {
       welcome: "Hey,",
       ready: "Ready to dive in?",
@@ -174,6 +182,14 @@ export const translations = {
       subtext: "आमचे AI-सक्षम सहाय्यक भारतीय कायदे आणि पूर्वाश्रमीच्या निकालांवर आधारित त्वरित, अचूक कायदेशीर माहिती प्रदान करते. तुमचा कायदेशीर प्रवास आजच सोपा करा.",
       button: "नमुना प्रश्न विचारा"
     },
+    footer: {
+      tagline: "वकीलाला पैसे न देता कायदा समजून घ्या.",
+      navigate: "नेव्हिगेट करा:",
+      legal: "कायदेशीर",
+      privacy: "गोपनीयता धोरण",
+      terms: "वापराच्या अटी",
+      rights: "सर्व हक्क राखीव."
+    },
     dashboard: {
       welcome: "नमस्कार,",
       ready: "आज काय मदत हवी आहे?",
@@ -288,6 +304,14 @@ export const translations = {
       heading: "कानूनी पूछताछ है? मुफ्त में पूछें।",
       subtext: "हमारा AI-आधारित सहायक आपको भारतीय कानूनों और मिसालों के आधार पर तुरंत और सटीक कानूनी मार्गदर्शन प्रदान करता है। आज ही अपनी कानूनी यात्रा को सरल बनाएं।",
       button: "एक नमूना प्रश्न पूछें"
+    },
+    footer: {
+      tagline: "वकील को भुगतान किए बिना कानून को समझें।",
+      navigate: "नेविगेट करें:",
+      legal: "कानूनी",
+      privacy: "गोपनीयता नीति",
+      terms: "सेवा की शर्तें",
+      rights: "सर्वाधिकार सुरक्षित।"
     },
     dashboard: {
       welcome: "नमस्ते,",

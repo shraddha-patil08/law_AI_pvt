@@ -410,20 +410,47 @@ export default function LandingPage() {
         </section>
 
         {/* Footer */}
-        <footer className="w-full bg-background/50 border-t border-border/50 py-12">
+        <footer className="w-full bg-muted/40 py-16 border-t border-border/50">
           <div className="container mx-auto px-8 md:px-32 lg:px-48">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-              <div className="flex items-center gap-2">
-                <Scale className="size-6 text-primary" />
-                <span className="text-xl font-bold">Nyay<span className="text-primary">Sathi</span></span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 pb-12">
+              {/* Left Column */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <Scale className="size-8 text-primary" />
+                  <span className="text-2xl font-bold">Nyay<span className="text-primary">Sathi</span></span>
+                </div>
+                <p className="text-sm text-muted-foreground font-light max-w-xs leading-relaxed">
+                  {t('footer.tagline')}
+                </p>
               </div>
-              <div className="flex gap-8 text-sm text-muted-foreground">
-                <Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
-                <Link href="#" className="hover:text-primary transition-colors">Terms of Service</Link>
-                <Link href="#" className="hover:text-primary transition-colors">Contact</Link>
+
+              {/* Middle Column */}
+              <div className="space-y-4">
+                <h4 className="font-bold text-lg">{t('footer.navigate')}</h4>
+                <nav className="flex flex-col gap-3">
+                  <Link href="#about" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t('nav.about')}</Link>
+                  <Link href="#features" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t('nav.features')}</Link>
+                  <Link href="#how-it-works" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t('nav.howItWorks')}</Link>
+                </nav>
               </div>
+
+              {/* Right Column */}
+              <div className="space-y-4">
+                <h4 className="font-bold text-lg">{t('footer.legal')}</h4>
+                <nav className="flex flex-col gap-3">
+                  <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t('footer.privacy')}</Link>
+                  <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t('footer.terms')}</Link>
+                </nav>
+              </div>
+            </div>
+
+            {/* Horizontal Line */}
+            <div className="w-full h-px bg-border/40 my-8" />
+
+            {/* Bottom Section */}
+            <div className="text-center">
               <p className="text-sm text-muted-foreground font-light">
-                © {new Date().getFullYear()} NyaySathi. All rights reserved.
+                © 2026 NyaySathi. {t('footer.rights')}
               </p>
             </div>
           </div>
