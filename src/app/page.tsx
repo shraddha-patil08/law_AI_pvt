@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLanguage } from "@/context/language-context";
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export default function LandingPage() {
   const { language, setLanguage, t } = useLanguage();
@@ -323,27 +324,47 @@ export default function LandingPage() {
         </section>
 
         {/* Features Section */}
-        <section id="features" className="w-full bg-black py-24 border-b border-border/50 text-white">
+        <section 
+          id="features" 
+          className={cn(
+            "w-full py-24 border-b border-border/50",
+            theme === 'light' ? "bg-muted/60" : "bg-black text-white"
+          )}
+        >
           <div className="container mx-auto px-8 md:px-32 lg:px-48 space-y-16">
             <div className="text-center space-y-4 max-w-3xl mx-auto">
               <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
                 {t('features.heading')}
               </h2>
-              <p className="text-zinc-400 text-lg font-light leading-relaxed">
+              <p className={cn(
+                "text-lg font-light leading-relaxed",
+                theme === 'light' ? "text-muted-foreground" : "text-zinc-400"
+              )}>
                 {t('features.subtext')}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {featureCards.map((card, idx) => (
-                <Card key={idx} className="bg-zinc-900/50 backdrop-blur-sm border-zinc-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl group cursor-default">
+                <Card 
+                  key={idx} 
+                  className={cn(
+                    "backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl group cursor-default",
+                    theme === 'light' ? "bg-card border-border hover:border-primary/50" : "bg-zinc-900/50 border-zinc-800 hover:border-primary/50"
+                  )}
+                >
                   <CardContent className="p-8 flex flex-col items-start space-y-6">
                     <div className="size-12 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
                       <card.icon className="size-6 text-primary" />
                     </div>
                     <div className="space-y-3">
-                      <h3 className="font-bold text-xl text-white">{card.title}</h3>
-                      <p className="text-sm text-zinc-400 font-light leading-relaxed">{card.desc}</p>
+                      <h3 className="font-bold text-xl">{card.title}</h3>
+                      <p className={cn(
+                        "text-sm font-light leading-relaxed",
+                        theme === 'light' ? "text-muted-foreground" : "text-zinc-400"
+                      )}>
+                        {card.desc}
+                      </p>
                     </div>
                   </CardContent>
                 </Card>
@@ -388,13 +409,21 @@ export default function LandingPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="w-full bg-black py-24 border-b border-border/50 text-white">
+        <section 
+          className={cn(
+            "w-full py-24 border-b border-border/50",
+            theme === 'light' ? "bg-muted/60" : "bg-black text-white"
+          )}
+        >
           <div className="container mx-auto px-8 md:px-32 lg:px-48 text-center space-y-10">
             <div className="space-y-4 max-w-3xl mx-auto">
               <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
                 {t('cta.heading')}
               </h2>
-              <p className="text-zinc-400 text-lg font-light leading-relaxed">
+              <p className={cn(
+                "text-lg font-light leading-relaxed",
+                theme === 'light' ? "text-muted-foreground" : "text-zinc-400"
+              )}>
                 {t('cta.subtext')}
               </p>
             </div>
