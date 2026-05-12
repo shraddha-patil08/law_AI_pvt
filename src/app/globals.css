@@ -15,14 +15,14 @@
     --primary-foreground: 30 20% 98%;
     --secondary: 4 60% 14%;
     --secondary-foreground: 30 20% 98%;
-    --muted: 4 60% 8%;
+    --muted: 0 0% 12%;
     --muted-foreground: 30 15% 70%;
     --accent: 20 28% 51%;
     --accent-foreground: 30 20% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 4 64% 8%;
-    --input: 4 64% 8%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
     --ring: 17 63% 41%;
     --radius: 0.75rem;
   }

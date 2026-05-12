@@ -343,7 +343,7 @@ export default function LandingPage() {
           </div>
           
           <div className="mt-20 pt-10 text-center">
-            <div className="mx-auto max-w-6xl h-px bg-border/50 mb-10" />
+            <div className="mx-auto max-w-6xl h-px bg-border mb-10" />
             <p className="text-sm text-muted-foreground font-light">
               © 2026 NyaySathi. All rights reserved.
             </p>
