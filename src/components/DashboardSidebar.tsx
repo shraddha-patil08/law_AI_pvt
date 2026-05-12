@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   Sidebar,
   SidebarContent,
@@ -42,6 +42,7 @@ import { cn } from "@/lib/utils";
 
 export function DashboardSidebar() {
   const router = useRouter();
+  const pathname = usePathname();
   const [language, setLanguage] = useState("English");
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
@@ -67,7 +68,7 @@ export function DashboardSidebar() {
   return (
     <Sidebar className="border-r border-border">
       <SidebarHeader className="p-4">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="flex items-center gap-2 mb-6 cursor-pointer" onClick={() => router.push('/')}>
           <Scale className="size-6 text-primary" />
           <span className="text-xl font-bold tracking-tight">Nyay<span className="text-primary">Sathi</span></span>
         </div>
@@ -95,19 +96,27 @@ export function DashboardSidebar() {
         <SidebarGroup>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Search Lawyer">
+              <SidebarMenuButton 
+                tooltip="Search Lawyer" 
+                isActive={pathname === '/lawyers'}
+                onClick={() => router.push('/lawyers')}
+              >
                 <Search className="size-4" />
                 <span>Search Lawyer</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Chat">
+              <SidebarMenuButton 
+                tooltip="Chat" 
+                isActive={pathname === '/dashboard'}
+                onClick={() => router.push('/dashboard')}
+              >
                 <MessageSquare className="size-4" />
                 <span>Chat</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="New Chat" className="text-primary font-semibold">
+              <SidebarMenuButton tooltip="New Chat" className="text-primary font-semibold" onClick={() => router.push('/dashboard')}>
                 <Plus className="size-4" />
                 <span>New Chat</span>
               </SidebarMenuButton>

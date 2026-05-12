@@ -1,6 +1,9 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import "leaflet/dist/leaflet.css";
 
 @layer base {
   :root {
@@ -121,4 +124,22 @@
 
 .animate-light-2 {
   animation: draw-light-2 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Leaflet Overrides */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: hsl(var(--background)) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.75rem !important;
+}
+
+.leaflet-popup-tip {
+  background: hsl(var(--background)) !important;
 }
