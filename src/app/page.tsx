@@ -227,6 +227,28 @@ export default function LandingPage() {
             ))}
           </div>
         </div>
+
+        {/* New CTA Section */}
+        <section className="container mx-auto px-8 md:px-24 mt-32 mb-12 text-center space-y-8 w-full animate-fade-in-up">
+          <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Ask for Free.</span></h2>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button 
+              size="lg" 
+              className="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-2xl font-bold text-lg shadow-xl w-full sm:w-auto"
+              onClick={() => router.push('/chat')}
+            >
+              Start Free
+            </Button>
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="border-primary/50 text-primary hover:bg-primary/10 px-10 h-14 rounded-2xl font-bold text-lg w-full sm:w-auto"
+              onClick={() => router.push('/chat?q=What are my rights as a tenant in India?')}
+            >
+              Ask a Sample Question
+            </Button>
+          </div>
+        </section>
       </main>
       
       {/* Footer */}
