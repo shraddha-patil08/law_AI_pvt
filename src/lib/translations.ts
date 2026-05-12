@@ -16,6 +16,13 @@ export const translations = {
       placeholder: "Type your legal query....",
       footer: "Free to use. Your conversations are private."
     },
+    domains: {
+      ipc: "IPC Expert",
+      family: "Family Law",
+      tax: "Tax Codes",
+      civil: "Civil Law",
+      criminal: "Criminal"
+    },
     about: {
       heading: "Covers Every Area of Indian Law",
       subtext: "Whether you're a citizen with a tenant dispute, a startup checking GST compliance, or a lawyer cross-referencing case law, just ask.",
@@ -139,6 +146,13 @@ export const translations = {
       placeholder: "तुमची कायदेशीर विचारणा टाइप करा....",
       footer: "वापरण्यासाठी विनामूल्य. तुमचे संभाषण खाजगी आहेत."
     },
+    domains: {
+      ipc: "IPC तज्ञ",
+      family: "कौटुंबिक कायदा",
+      tax: "कर संहिता",
+      civil: "दिवाणी कायदा",
+      criminal: "फौजदारी कायदा"
+    },
     about: {
       heading: "भारतीय कायद्याच्या सर्व क्षेत्रांचा समावेश",
       subtext: "तुम्ही भाडेकरू विवादासह नागरिक असाल, GST अनुपालनाची तपासणी करणारा स्टार्टअप असाल किंवा केस लॉचा संदर्भ देणारा वकील असाल, फक्त विचारा.",
@@ -261,6 +275,13 @@ export const translations = {
       subtitle: "उन्नत AI के माध्यम से भारतीय कानून का अनुभव करें। प्रत्येक नागरिक के लिए बहुभाषी मार्गदर्शन, केस कानून अनुसंधान और दस्तावेज सारांश।",
       placeholder: "अपनी कानूनी पूछताछ टाइप करें....",
       footer: "उपयोग के लिए नि:शुल्क। आपकी बातचीत निजी है।"
+    },
+    domains: {
+      ipc: "IPC विशेषज्ञ",
+      family: "पारिवारिक कानून",
+      tax: "टैक्स कोड",
+      civil: "दीवानी कानून",
+      criminal: "आपराधिक कानून"
     },
     about: {
       heading: "भारतीय कानून के हर क्षेत्र को कवर करता है",

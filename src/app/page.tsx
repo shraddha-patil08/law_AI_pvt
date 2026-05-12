@@ -267,11 +267,11 @@ export default function LandingPage() {
                 {/* Legal Domain Badges */}
                 <div className="flex flex-wrap justify-center gap-3 md:gap-4 animate-fade-in-up delay-200">
                   {[
-                    { name: "IPC Expert", icon: Shield },
-                    { name: "Family Law", icon: Scale },
-                    { name: "Tax Codes", icon: BookOpen },
-                    { name: "Civil Law", icon: Briefcase },
-                    { name: "Criminal", icon: Gavel }
+                    { name: t('domains.ipc'), icon: Shield },
+                    { name: t('domains.family'), icon: Scale },
+                    { name: t('domains.tax'), icon: BookOpen },
+                    { name: t('domains.civil'), icon: Briefcase },
+                    { name: t('domains.criminal'), icon: Gavel }
                   ].map((domain, i) => (
                     <div 
                       key={i} 
