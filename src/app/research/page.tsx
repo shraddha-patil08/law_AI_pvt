@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -87,7 +86,6 @@ export default function ResearchPage() {
                   <p className="text-sm text-muted-foreground leading-relaxed">{box.desc}</p>
                 </CardContent>
               </Card>
-            </EPbox>
             ))}
           </div>
         )}
