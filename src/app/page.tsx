@@ -5,11 +5,14 @@ import {
   Scale, 
   Gavel, 
   Shield, 
-  ArrowRight, 
   Globe, 
   CheckCircle2, 
   Languages, 
-  Users 
+  Users,
+  Paperclip,
+  Mic,
+  Send,
+  ArrowRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -55,7 +58,7 @@ export default function LandingPage() {
               variant="default" 
               className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8 rounded-xl font-bold" 
             >
-              Get Started
+              Login
             </Button>
           </div>
         </div>
@@ -73,10 +76,28 @@ export default function LandingPage() {
                 Experience Indian law through advanced AI. Multilingual guidance, 
                 precedent research, and document summaries for every citizen.
               </p>
-              <div className="pt-6">
-                <Button size="lg" className="rounded-2xl px-10 h-14 text-lg font-bold shadow-2xl">
-                  Learn More <ArrowRight className="ml-2 size-5" />
-                </Button>
+              
+              {/* Interactive Query Box */}
+              <div className="pt-10 w-full max-w-3xl mx-auto relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-primary/40 to-accent/40 rounded-3xl blur opacity-20 group-hover:opacity-100 transition duration-500"></div>
+                <div className="relative flex items-center bg-zinc-950/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-2 shadow-2xl transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-[0_0_40px_rgba(172,76,39,0.25)]">
+                  <input 
+                    type="text" 
+                    placeholder="Ask about Indian law (e.g., Section 498A, Property rights)..." 
+                    className="flex-1 bg-transparent border-none focus:ring-0 px-6 py-4 text-white text-lg placeholder:text-zinc-500 font-light"
+                  />
+                  <div className="flex items-center gap-1 pr-2">
+                    <Button variant="ghost" size="icon" className="text-zinc-500 hover:text-primary hover:bg-white/5 rounded-xl transition-colors">
+                      <Paperclip className="size-5" />
+                    </Button>
+                    <Button variant="ghost" size="icon" className="text-zinc-500 hover:text-primary hover:bg-white/5 rounded-xl transition-colors">
+                      <Mic className="size-5" />
+                    </Button>
+                    <Button size="icon" className="bg-primary hover:bg-primary/90 text-white rounded-xl h-12 w-12 ml-2 shadow-lg hover:scale-105 transition-all active:scale-95">
+                      <Send className="size-5" />
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -124,23 +145,23 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {[
               { 
-                title: "Legal Guidance", 
-                desc: "Get instant AI-driven answers to your legal questions about IPC and Family Law.", 
+                title: "AI Legal Chat", 
+                desc: "Chat with AI for instant legal advice in simple language, covering all major Indian acts.", 
                 icon: Shield
               },
               { 
                 title: "Multi Language", 
-                desc: "Navigate the law in Marathi, Hindi, or English for complete clarity and confidence.", 
+                desc: "Navigate the law in Marathi, Hindi, or English. Supports natural speech input.", 
                 icon: Languages
               },
               { 
-                title: "Document Analysis", 
-                desc: "Scan and summarize complex legal documents using advanced AI vision and OCR.", 
+                title: "Voice Output", 
+                desc: "Listen to legal guidance with clear text-to-speech for better accessibility and understanding.", 
                 icon: CheckCircle2
               },
               { 
-                title: "Verified Directory", 
-                desc: "Connect with verified legal professionals in your immediate geographical vicinity.", 
+                title: "Case Laws & Lawyers", 
+                desc: "Access a library of judgments and connect with verified legal professionals near you.", 
                 icon: Users
               }
             ].map((feature, i) => (
@@ -190,7 +211,7 @@ export default function LandingPage() {
 
         {/* CTA Section */}
         <section className="container mx-auto px-8 md:px-24 mt-32 mb-12 text-center space-y-8 w-full animate-fade-in-up">
-          <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Consult Today.</span></h2>
+          <h2 className="text-4xl font-bold tracking-tight">Have a Legal Query? <span className="text-primary italic">Ask for Free.</span></h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button 
               size="lg" 
@@ -203,7 +224,7 @@ export default function LandingPage() {
               size="lg" 
               className="border-primary/50 text-primary hover:bg-primary/10 px-10 h-14 rounded-2xl font-bold text-lg w-full sm:w-auto"
             >
-              Contact Us
+              Ask a Sample Question
             </Button>
           </div>
         </section>
