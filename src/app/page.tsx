@@ -202,33 +202,35 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* How it Works Section */}
-        <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full">
-          <div className="space-y-4">
-            <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Simple steps to access the legal support you need.</p>
-          </div>
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              { step: "01", title: "Inquire", desc: "Present your query or upload a legal document.", icon: Shield },
-              { step: "02", title: "Process", desc: "AI analyzes Indian laws and case precedents.", icon: Gavel },
-              { step: "03", title: "Translate", desc: "Insights are translated into your mother tongue.", icon: Globe },
-              { step: "04", title: "Resolve", desc: "Receive clear guidance for your next steps.", icon: CheckCircle2 }
-            ].map((item, i) => (
-              <div 
-                key={i} 
-                className="p-8 rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group text-left relative overflow-hidden"
-              >
-                <span className="absolute top-4 right-4 text-5xl font-black text-primary/5 group-hover:text-primary/10 transition-colors">{item.step}</span>
-                <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                  <item.icon className="size-6 text-primary" />
+        {/* How it Works Section - Grey Background */}
+        <section id="how-it-works" className="w-full bg-zinc-900/50 py-24 mt-32 border-y border-border/50">
+          <div className="container mx-auto px-8 md:px-24 text-center space-y-16">
+            <div className="space-y-4">
+              <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">Simple steps to access the legal support you need.</p>
+            </div>
+            <div className="grid md:grid-cols-4 gap-6">
+              {[
+                { step: "01", title: "Inquire", desc: "Present your query or upload a legal document.", icon: Shield },
+                { step: "02", title: "Process", desc: "AI analyzes Indian laws and case precedents.", icon: Gavel },
+                { step: "03", title: "Translate", desc: "Insights are translated into your mother tongue.", icon: Globe },
+                { step: "04", title: "Resolve", desc: "Receive clear guidance for your next steps.", icon: CheckCircle2 }
+              ].map((item, i) => (
+                <div 
+                  key={i} 
+                  className="p-8 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group text-left relative overflow-hidden"
+                >
+                  <span className="absolute top-4 right-4 text-5xl font-black text-primary/5 group-hover:text-primary/10 transition-colors">{item.step}</span>
+                  <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                    <item.icon className="size-6 text-primary" />
+                  </div>
+                  <h4 className="font-bold text-xl mb-3 tracking-tight">{item.title}</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed font-light">{item.desc}</p>
                 </div>
-                <h4 className="font-bold text-xl mb-3 tracking-tight">{item.title}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed font-light">{item.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* CTA Section */}
         <section className="container mx-auto px-8 md:px-24 mt-32 mb-12 text-center space-y-8 w-full">
