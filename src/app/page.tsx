@@ -52,7 +52,7 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background" />
       </div>
 
-      {/* Sticky Header with Black Background */}
+      {/* Sticky Header */}
       <header className="sticky top-0 z-50 w-full bg-black border-b border-border/50 py-4 shadow-2xl">
         <div className="container mx-auto px-8 md:px-24 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2 group">
@@ -114,12 +114,6 @@ export default function LandingPage() {
                   </Button>
                 </div>
               </form>
-              
-              <div className="flex flex-wrap justify-center gap-4 mt-8 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><Shield className="size-3.5 text-primary" /> IPC Expert</span>
-                <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><Scale className="size-3.5 text-primary" /> Family Law</span>
-                <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary/50 border border-border hover:border-primary/30 transition-colors"><BookOpen className="size-3.5 text-primary" /> Tax Codes</span>
-              </div>
             </div>
           </div>
         </div>
@@ -157,58 +151,56 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Features Section */}
+        {/* Features Section - 2x2 Grid */}
         <section id="features" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">What You Can Do with NyaySathi</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg">All included free. From chat to document OCR to voice output.</p>
           </div>
-          <div className="grid md:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {[
               { 
                 title: "AI Legal Chat", 
-                desc: "Chat with AI for instant legal advice in simple language.", 
+                desc: "Chat with AI for instant legal advice in simple language. Navigate complex IPC codes with ease.", 
                 icon: MessageSquare,
-                color: "text-blue-400",
-                bg: "bg-blue-500/10"
+                bg: "bg-primary/10"
               },
               { 
                 title: "Multi Language", 
-                desc: "Supports Marathi, English, Hindi – speak naturally.", 
+                desc: "Supports Marathi, English, Hindi – speak naturally in your mother tongue for clear understanding.", 
                 icon: Languages,
-                color: "text-blue-400",
-                bg: "bg-blue-500/10"
+                bg: "bg-primary/10"
               },
               { 
                 title: "Voice Output", 
-                desc: "Listen to answers with clear text-to-speech.", 
+                desc: "Listen to answers with clear text-to-speech, ensuring accessibility for all citizens.", 
                 icon: Volume2,
-                color: "text-blue-400",
-                bg: "bg-blue-500/10"
+                bg: "bg-primary/10"
               },
               { 
                 title: "Case Laws & Lawyers", 
-                desc: "Access judgments + connect with nearby lawyers.", 
+                desc: "Access verified judgments from High Courts and connect with legal experts in your area.", 
                 icon: Users,
-                color: "text-blue-400",
-                bg: "bg-blue-500/10"
+                bg: "bg-primary/10"
               }
             ].map((feature, i) => (
               <div 
                 key={i} 
-                className="p-8 rounded-2xl bg-card border border-border hover:border-blue-400/30 hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.1)] hover:-translate-y-2 transition-all duration-300 group text-left"
+                className="p-10 rounded-3xl bg-card border border-border hover:border-primary/30 hover:shadow-[0_20px_40px_-15px_rgba(172,76,39,0.15)] hover:-translate-y-2 transition-all duration-300 group text-left flex flex-col items-start gap-4"
               >
-                <div className={`size-12 rounded-xl ${feature.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                  <feature.icon className={`size-6 ${feature.color}`} />
+                <div className={`size-14 rounded-2xl ${feature.bg} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                  <feature.icon className="size-7 text-primary" />
                 </div>
-                <h4 className="font-bold text-xl mb-3">{feature.title}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed font-light">{feature.desc}</p>
+                <div className="space-y-3">
+                  <h4 className="font-bold text-2xl tracking-tight">{feature.title}</h4>
+                  <p className="text-muted-foreground leading-relaxed font-light text-lg">{feature.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* How it Works Section */}
+        {/* How it Works Section - Updated to match card style */}
         <div id="how-it-works" className="container mx-auto px-8 md:px-24 mt-32 text-center space-y-16 w-full animate-fade-in-up">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold tracking-tight">How it Works?</h2>
@@ -221,21 +213,26 @@ export default function LandingPage() {
               { step: "03", title: "Research", desc: "Relevant judgments are retrieved from database.", icon: Gavel },
               { step: "04", title: "Guidance", desc: "Get clear, actionable legal advice instantly.", icon: CheckCircle2 }
             ].map((item, i) => (
-              <div key={i} className="p-8 rounded-2xl bg-muted/30 border border-border text-left relative overflow-hidden group hover:border-primary/20 transition-colors">
+              <div 
+                key={i} 
+                className="p-8 rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group text-left relative overflow-hidden"
+              >
                 <span className="absolute top-4 right-4 text-5xl font-black text-primary/5 group-hover:text-primary/10 transition-colors">{item.step}</span>
-                <h4 className="font-bold text-xl mb-3">{item.title}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                  <item.icon className="size-6 text-primary" />
+                </div>
+                <h4 className="font-bold text-xl mb-3 tracking-tight">{item.title}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed font-light">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </main>
       
-      {/* Footer with Black Background */}
+      {/* Footer */}
       <footer className="bg-black border-t border-border mt-40 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)]">
         <div className="container mx-auto px-8 md:px-24 py-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
-            {/* Left Column */}
             <div className="space-y-6">
               <div className="flex items-center gap-2">
                 <Scale className="size-8 text-primary" />
@@ -246,7 +243,6 @@ export default function LandingPage() {
               </p>
             </div>
 
-            {/* Middle Column */}
             <div className="space-y-6">
               <h4 className="font-bold text-sm uppercase tracking-[0.2em] text-primary">Navigate:</h4>
               <nav className="flex flex-col gap-4">
@@ -256,7 +252,6 @@ export default function LandingPage() {
               </nav>
             </div>
 
-            {/* Right Column */}
             <div className="space-y-6">
               <h4 className="font-bold text-sm uppercase tracking-[0.2em] text-primary">Legal</h4>
               <nav className="flex flex-col gap-4">
