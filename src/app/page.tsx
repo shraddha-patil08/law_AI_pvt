@@ -10,9 +10,7 @@ import {
   ArrowRight, 
   Globe, 
   CheckCircle2, 
-  MessageSquare, 
   Languages, 
-  Volume2, 
   Users 
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -68,7 +66,7 @@ export default function LandingPage() {
             <Button 
               variant="default" 
               className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8 rounded-xl font-bold" 
-              onClick={() => router.push('/dashboard')}
+              onClick={() => router.push('/research')}
             >
               Login
             </Button>
@@ -233,7 +231,7 @@ export default function LandingPage() {
             <Button 
               size="lg" 
               className="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-2xl font-bold text-lg shadow-xl w-full sm:w-auto"
-              onClick={() => router.push('/dashboard')}
+              onClick={() => router.push('/research')}
             >
               Start Free
             </Button>
