@@ -17,11 +17,25 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function LandingPage() {
-  const heroImage = PlaceHolderImages.find(img => img.id === "hero-legal");
   const [isFocused, setIsFocused] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const heroImage = PlaceHolderImages.find(img => img.id === "hero-legal");
+
+  if (!mounted) {
+    return (
+      <div className="relative min-h-screen bg-background">
+        <div className="fixed inset-0 z-[-1] bg-background" />
+      </div>
+    );
+  }
 
   return (
     <div className="relative min-h-screen bg-background">
@@ -56,6 +70,7 @@ export default function LandingPage() {
 
           <div className="flex gap-4">
             <Button 
+              suppressHydrationWarning
               variant="default" 
               className="bg-primary hover:bg-primary/90 text-white shadow-lg px-8 rounded-xl font-bold" 
             >
@@ -97,6 +112,7 @@ export default function LandingPage() {
                     </div>
                     
                     <input 
+                      suppressHydrationWarning
                       type="text" 
                       placeholder="Type your legal query...." 
                       onFocus={() => setIsFocused(true)}
@@ -105,13 +121,13 @@ export default function LandingPage() {
                     />
                     
                     <div className="flex items-center gap-3 pr-2 z-20">
-                      <button className="text-zinc-500 hover:text-primary transition-colors">
+                      <button suppressHydrationWarning className="text-zinc-500 hover:text-primary transition-colors">
                         <Paperclip className="size-5 md:size-6" />
                       </button>
-                      <button className="text-zinc-500 hover:text-primary transition-colors">
+                      <button suppressHydrationWarning className="text-zinc-500 hover:text-primary transition-colors">
                         <Mic className="size-5 md:size-6" />
                       </button>
-                      <button className="bg-primary hover:bg-primary/90 text-black rounded-full h-10 w-10 flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95">
+                      <button suppressHydrationWarning className="bg-primary hover:bg-primary/90 text-black rounded-full h-10 w-10 flex items-center justify-center shadow-lg transition-all hover:scale-105 active:scale-95">
                         <Send className="size-5" />
                       </button>
                     </div>
@@ -243,6 +259,7 @@ export default function LandingPage() {
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button 
+              suppressHydrationWarning
               variant="outline" 
               size="lg" 
               className="border-primary/50 text-primary hover:bg-primary/10 px-10 h-14 rounded-2xl font-bold text-lg w-full sm:w-auto"
