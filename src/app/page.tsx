@@ -15,7 +15,8 @@ import {
   BookOpen,
   Briefcase,
   Sun,
-  Moon
+  Moon,
+  ChevronDown
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -23,12 +24,19 @@ import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useState, useEffect } from "react";
 import { AuthModals } from "@/components/AuthModals";
+import { 
+  DropdownMenu, 
+  DropdownMenuContent, 
+  DropdownMenuItem, 
+  DropdownMenuTrigger 
+} from "@/components/ui/dropdown-menu";
 
 export default function LandingPage() {
   const [isFocused, setIsFocused] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [language, setLanguage] = useState("English");
 
   useEffect(() => {
     setMounted(true);
@@ -84,6 +92,22 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-4">
+            {/* Language Selector */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="gap-2 rounded-xl text-muted-foreground hover:text-primary transition-colors h-10">
+                  <Languages className="size-5" />
+                  <span className="text-sm font-semibold hidden sm:inline">{language}</span>
+                  <ChevronDown className="size-3" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-40">
+                <DropdownMenuItem onClick={() => setLanguage("English")}>English</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLanguage("Marathi")}>Marathi</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLanguage("Hindi")}>Hindi</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Button
               variant="ghost"
               size="icon"
