@@ -13,9 +13,9 @@ export const translations = {
       login: "Login"
     },
     hero: {
-      title: "Justice within",
-      reach: "reach.",
-      subtitle: "Experience Indian law through advanced AI. Multilingual guidance, precedent research, and document summaries for every citizen.",
+      title: "Complex laws made",
+      reach: "simple.",
+      subtitle: "Instant, easy-to-understand legal guidance on Indian laws. We break down the jargon to help you understand your rights and procedures clearly.",
       placeholder: "Type your legal query....",
       footer: "Free to use. Your conversations are private."
     },
@@ -151,9 +151,9 @@ export const translations = {
       login: "लॉगिन"
     },
     hero: {
-      title: "न्याय",
-      reach: "आवाक्यात.",
-      subtitle: "प्रगत AI द्वारे भारतीय कायद्याचा अनुभव घ्या. प्रत्येक नागरिकासाठी बहुभाषिक मार्गदर्शन, पूर्वलक्षी संशोधन आणि दस्तऐवज सारांश.",
+      title: "क्लिष्ट कायदे आता",
+      reach: "सोपे.",
+      subtitle: "भारतीय कायद्यांचे सोपे आणि स्पष्ट मार्गदर्शन. आम्ही कायदेशीर तांत्रिक शब्द काढून टाकतो जेणेकरून तुम्हाला तुमचे हक्क आणि प्रक्रिया स्पष्टपणे समजतील.",
       placeholder: "तुमची कायदेशीर विचारणा टाइप करा....",
       footer: "वापरण्यासाठी विनामूल्य. तुमचे संभाषण खाजगी आहेत."
     },
@@ -289,9 +289,9 @@ export const translations = {
       login: "लॉगिन"
     },
     hero: {
-      title: "न्याय सबकी",
-      reach: "पहुंच में।",
-      subtitle: "उन्नत AI के माध्यम से भारतीय कानून का अनुभव करें। प्रत्येक नागरिक के लिए बहुभाषी मार्गदर्शन, केस कानून अनुसंधान और दस्तावेज सारांश।",
+      title: "जटिल कानून अब हुए",
+      reach: "आसान।",
+      subtitle: "भारतीय कानूनों का सरल और स्पष्ट मार्गदर्शन। हम जटिल कानूनी भाषा को सरल बनाते हैं ताकि आप अपने अधिकारों को आसानी से समझ सकें।",
       placeholder: "अपनी कानूनी पूछताछ टाइप करें....",
       footer: "उपयोग के लिए नि:शुल्क। आपकी बातचीत निजी है।"
     },
