@@ -17,23 +17,16 @@ import {
   User
 } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import { useChat } from "@/context/chat-context";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { aiLegalChatGuidance } from '@/ai/flows/ai-legal-chat-guidance-flow';
 
-type Message = {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-  timestamp: Date;
-};
-
 export default function DashboardPage() {
   const { t, language } = useLanguage();
+  const { messages, addMessage, isLoading, setIsLoading } = useChat();
   const [query, setQuery] = useState("");
   const [mounted, setMounted] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,44 +37,29 @@ export default function DashboardPage() {
     if (scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages]);
+  }, [messages, isLoading]);
 
   const handleSendMessage = async () => {
     if (!query.trim() || isLoading) return;
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: 'user',
-      content: query.trim(),
-      timestamp: new Date(),
-    };
-
-    setMessages(prev => [...prev, userMessage]);
+    const userQuery = query.trim();
     setQuery("");
+    
+    // 1. Add User Message
+    addMessage(userQuery, 'user');
     setIsLoading(true);
 
     try {
+      // 2. Call AI Flow
       const response = await aiLegalChatGuidance({
-        query: userMessage.content,
+        query: userQuery,
         language: language as 'English' | 'Marathi' | 'Hindi'
       });
 
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: response.legalAdvice,
-        timestamp: new Date(),
-      };
-
-      setMessages(prev => [...prev, assistantMessage]);
+      // 3. Add Assistant Message
+      addMessage(response.legalAdvice, 'assistant');
     } catch (error) {
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: "I apologize, but I encountered an error processing your request. Please try again.",
-        timestamp: new Date(),
-      };
-      setMessages(prev => [...prev, errorMessage]);
+      addMessage("I apologize, but I encountered an error processing your request. Please try again.", 'assistant');
     } finally {
       setIsLoading(false);
     }
@@ -136,7 +114,7 @@ export default function DashboardPage() {
                       </div>
                       
                       <div className={cn(
-                        "p-4 rounded-2xl text-sm leading-relaxed shadow-sm",
+                        "p-4 rounded-2xl text-sm leading-relaxed shadow-sm whitespace-pre-wrap",
                         msg.role === 'user' 
                           ? "bg-primary text-white rounded-tr-none" 
                           : "bg-muted border border-border text-foreground rounded-tl-none"
@@ -161,7 +139,7 @@ export default function DashboardPage() {
                   </div>
                 )}
                 
-                <div ref={scrollRef} />
+                <div ref={scrollRef} className="h-4" />
               </div>
             </ScrollArea>
           </div>

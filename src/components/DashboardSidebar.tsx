@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -35,15 +36,18 @@ import {
   ChevronDown,
   Scale,
   Sun,
-  Moon
+  Moon,
+  Clock
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
+import { useChat } from "@/context/chat-context";
 
 export function DashboardSidebar() {
   const router = useRouter();
   const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
+  const { sessions, currentSessionId, startNewChat, loadSession } = useChat();
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
@@ -63,6 +67,20 @@ export function DashboardSidebar() {
 
   const handleLogout = () => {
     router.push('/');
+  };
+
+  const handleNewChatClick = () => {
+    startNewChat();
+    if (pathname !== '/dashboard') {
+      router.push('/dashboard');
+    }
+  };
+
+  const handleHistoryClick = (sessionId: string) => {
+    loadSession(sessionId);
+    if (pathname !== '/dashboard') {
+      router.push('/dashboard');
+    }
   };
 
   return (
@@ -110,7 +128,7 @@ export function DashboardSidebar() {
             <SidebarMenuItem>
               <SidebarMenuButton 
                 tooltip={t('sidebar.chat')} 
-                isActive={pathname === '/dashboard'}
+                isActive={pathname === '/dashboard' && !!currentSessionId}
                 onClick={() => router.push('/dashboard')}
               >
                 <MessageSquare className="size-4" />
@@ -118,7 +136,12 @@ export function DashboardSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip={t('sidebar.newChat')} className="text-primary font-semibold" onClick={() => router.push('/dashboard')}>
+              <SidebarMenuButton 
+                tooltip={t('sidebar.newChat')} 
+                className="text-primary font-semibold" 
+                onClick={handleNewChatClick}
+                isActive={pathname === '/dashboard' && !currentSessionId}
+              >
                 <Plus className="size-4" />
                 <span>{t('sidebar.newChat')}</span>
               </SidebarMenuButton>
@@ -132,9 +155,26 @@ export function DashboardSidebar() {
             {t('sidebar.history')}
           </SidebarGroupLabel>
           <SidebarGroupContent>
-            <div className="px-4 py-8 text-center">
-              <p className="text-xs text-muted-foreground font-light">{t('sidebar.noHistory')}</p>
-            </div>
+            <SidebarMenu>
+              {sessions.length === 0 ? (
+                <div className="px-4 py-8 text-center">
+                  <p className="text-xs text-muted-foreground font-light">{t('sidebar.noHistory')}</p>
+                </div>
+              ) : (
+                sessions.map((session) => (
+                  <SidebarMenuItem key={session.id}>
+                    <SidebarMenuButton 
+                      onClick={() => handleHistoryClick(session.id)}
+                      isActive={currentSessionId === session.id}
+                      className="group"
+                    >
+                      <Clock className="size-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                      <span className="truncate text-xs font-light">{session.title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))
+              )}
+            </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>

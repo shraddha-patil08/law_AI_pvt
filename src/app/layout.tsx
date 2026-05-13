@@ -3,6 +3,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { LanguageProvider } from '@/context/language-context';
+import { ChatProvider } from '@/context/chat-context';
 
 export const metadata: Metadata = {
   title: 'NyaySathi | AI-Powered Legal Assistant',
@@ -23,8 +24,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground selection:bg-primary selection:text-white">
         <LanguageProvider>
-          {children}
-          <Toaster />
+          <ChatProvider>
+            {children}
+            <Toaster />
+          </ChatProvider>
         </LanguageProvider>
       </body>
     </html>
