@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -45,18 +44,18 @@ export default function DashboardPage() {
     const userQuery = query.trim();
     setQuery("");
     
-    // 1. Add User Message
+    // Add User Message - this handles session creation if needed
     addMessage(userQuery, 'user');
     setIsLoading(true);
 
     try {
-      // 2. Call AI Flow
+      // Call AI Flow
       const response = await aiLegalChatGuidance({
         query: userQuery,
         language: language as 'English' | 'Marathi' | 'Hindi'
       });
 
-      // 3. Add Assistant Message
+      // Add Assistant Message - this will append to the current active session
       addMessage(response.legalAdvice, 'assistant');
     } catch (error) {
       addMessage("I apologize, but I encountered an error processing your request. Please try again.", 'assistant');
@@ -81,7 +80,7 @@ export default function DashboardPage() {
             <ScrollArea className="h-full w-full px-6 md:px-10 py-6">
               <div className="max-w-4xl mx-auto w-full flex flex-col gap-6">
                 
-                {/* Centered Welcome Message - Disappears after first message */}
+                {/* Welcome Message - Disappears after first message */}
                 {!isChatStarted && (
                   <div className="flex flex-col items-center justify-center min-h-[60vh] text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
                     <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
@@ -107,7 +106,7 @@ export default function DashboardPage() {
                       msg.role === 'user' ? "flex-row-reverse" : "flex-row"
                     )}>
                       <div className={cn(
-                        "size-8 rounded-full flex items-center justify-center shrink-0 mt-1",
+                        "size-8 rounded-full flex items-center justify-center shrink-0 mt-1 shadow-sm",
                         msg.role === 'user' ? "bg-primary" : "bg-muted border border-border"
                       )}>
                         {msg.role === 'user' ? <User className="size-4 text-white" /> : <Scale className="size-4 text-primary" />}
@@ -131,7 +130,7 @@ export default function DashboardPage() {
                       <div className="size-8 rounded-full bg-muted border border-border flex items-center justify-center shrink-0">
                         <Scale className="size-4 text-primary" />
                       </div>
-                      <div className="bg-muted border border-border p-4 rounded-2xl rounded-tl-none flex items-center gap-2">
+                      <div className="bg-muted border border-border p-4 rounded-2xl rounded-tl-none flex items-center gap-2 shadow-sm">
                         <Loader2 className="size-4 animate-spin text-primary" />
                         <span className="text-xs text-muted-foreground italic">Analyzing legal context...</span>
                       </div>

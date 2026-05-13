@@ -1,8 +1,6 @@
-
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Language } from '@/lib/translations';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 
 export type Message = {
   id: string;
@@ -23,7 +21,7 @@ type ChatContextType = {
   messages: Message[];
   sessions: ChatSession[];
   isLoading: boolean;
-  addMessage: (content: string, role: 'user' | 'assistant') => void;
+  addMessage: (content: string, role: 'user' | 'assistant') => string; // Returns the session ID used
   startNewChat: () => void;
   loadSession: (sessionId: string) => void;
   setIsLoading: (loading: boolean) => void;
@@ -35,6 +33,14 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  
+  // Use a ref to track the current ID to avoid stale closures in addMessage
+  const currentIdRef = useRef<string | null>(null);
+
+  // Sync ref with state
+  useEffect(() => {
+    currentIdRef.current = currentSessionId;
+  }, [currentSessionId]);
 
   // Load history from localStorage on mount
   useEffect(() => {
@@ -42,7 +48,6 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        // Convert ISO strings back to Date objects
         const formatted = parsed.map((s: any) => ({
           ...s,
           updatedAt: new Date(s.updatedAt),
@@ -67,38 +72,44 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
 
   const startNewChat = () => {
     setCurrentSessionId(null);
+    currentIdRef.current = null;
   };
 
   const loadSession = (sessionId: string) => {
     setCurrentSessionId(sessionId);
+    currentIdRef.current = sessionId;
   };
 
-  const addMessage = (content: string, role: 'user' | 'assistant') => {
+  const addMessage = (content: string, role: 'user' | 'assistant'): string => {
     const newMessage: Message = {
-      id: Date.now().toString(),
+      id: Date.now().toString() + Math.random().toString(36).substring(7),
       role,
       content,
       timestamp: new Date(),
     };
 
+    let targetSessionId = currentIdRef.current;
+
     setSessions(prev => {
-      let activeId = currentSessionId;
       let newSessions = [...prev];
 
       // If no active session, create one
-      if (!activeId) {
-        activeId = Date.now().toString();
-        setCurrentSessionId(activeId);
+      if (!targetSessionId) {
+        targetSessionId = Date.now().toString();
+        // Update both state and ref immediately
+        setCurrentSessionId(targetSessionId);
+        currentIdRef.current = targetSessionId;
+
         newSessions.unshift({
-          id: activeId,
-          title: content.slice(0, 30) + (content.length > 30 ? '...' : ''),
+          id: targetSessionId,
+          title: content.slice(0, 40) + (content.length > 40 ? '...' : ''),
           messages: [newMessage],
           updatedAt: new Date(),
         });
       } else {
         // Update existing session
         newSessions = newSessions.map(s => {
-          if (s.id === activeId) {
+          if (s.id === targetSessionId) {
             return {
               ...s,
               messages: [...s.messages, newMessage],
@@ -111,6 +122,8 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
 
       return newSessions;
     });
+
+    return targetSessionId || '';
   };
 
   return (
