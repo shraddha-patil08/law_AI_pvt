@@ -70,12 +70,14 @@ export default function DashboardPage() {
   };
 
   const handleCopy = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    toast({
-      description: "Copied to clipboard",
-    });
-    setTimeout(() => setCopiedId(null), 2000);
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      toast({
+        description: "Copied to clipboard",
+      });
+      setTimeout(() => setCopiedId(null), 2000);
+    }
   };
 
   const handleSpeak = (text: string) => {
@@ -170,25 +172,21 @@ export default function DashboardPage() {
                           <div className="flex items-center gap-1 mt-2 ml-1">
                             <button 
                               onClick={() => handleCopy(msg.content, msg.id)}
-                              className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground transition-all group flex items-center gap-1.5 overflow-hidden"
+                              className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground transition-all flex items-center justify-center"
+                              title={t('actions.copy')}
                             >
                               {copiedId === msg.id ? (
                                 <Check className="size-3.5 text-green-500" />
                               ) : (
-                                <Copy className="size-3.5 group-hover:text-primary transition-colors" />
+                                <Copy className="size-3.5 hover:text-primary transition-colors" />
                               )}
-                              <span className="text-[10px] uppercase font-bold tracking-tighter w-0 group-hover:w-auto opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap">
-                                {t('actions.copy') || 'Copy'}
-                              </span>
                             </button>
                             <button 
                               onClick={() => handleSpeak(msg.content)}
-                              className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground transition-all group flex items-center gap-1.5 overflow-hidden"
+                              className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground transition-all flex items-center justify-center"
+                              title={t('actions.speak')}
                             >
-                              <Volume2 className="size-3.5 group-hover:text-primary transition-colors" />
-                              <span className="text-[10px] uppercase font-bold tracking-tighter w-0 group-hover:w-auto opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap">
-                                {t('actions.speak') || 'Speak'}
-                              </span>
+                              <Volume2 className="size-3.5 hover:text-primary transition-colors" />
                             </button>
                           </div>
                         )}
