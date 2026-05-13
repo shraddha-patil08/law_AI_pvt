@@ -14,7 +14,7 @@ export const translations = {
       login: "Login"
     },
     hero: {
-      title: "Justice within",
+      title: "Justice within reach.",
       reach: "reach.",
       subtitle: "Simplifying complex legal information into easy, understandable language. Understand your rights and procedures clearly without the jargon.",
       placeholder: "Type your legal query....",
@@ -117,6 +117,31 @@ export const translations = {
     actions: {
       copy: "Copy",
       speak: "Speak"
+    },
+    auth: {
+      login: "Login",
+      welcomeBack: "Welcome back to NyaySathi",
+      email: "Email Address",
+      password: "Password",
+      noAccount: "Don't have an account?",
+      createHere: "Create one here",
+      whoAreYou: "Who are you?",
+      chooseType: "Choose your account type to get started.",
+      citizen: "Citizen",
+      lawyer: "Lawyer",
+      alreadyAccount: "Already have an account?",
+      loginHere: "Login here",
+      createCitizen: "Create Citizen Account",
+      joinNyaySathi: "Join NyaySathi to get legal help.",
+      rePassword: "Confirm Password",
+      createAccount: "Create Account",
+      createLawyer: "Register as a Lawyer",
+      registerLawyer: "Join our network of legal professionals.",
+      fullName: "Full Name",
+      domain: "Legal Domain",
+      lawyerId: "Bar Council ID",
+      location: "Your Location",
+      fetching: "Fetching location..."
     }
   },
   Marathi: {
@@ -131,7 +156,7 @@ export const translations = {
       login: "लॉगिन"
     },
     hero: {
-      title: "न्याय आता",
+      title: "न्याय आता सहज शक्य.",
       reach: "सहज शक्य.",
       subtitle: "क्लिष्ट कायदेशीर माहिती सोप्या, समजण्यायोग्य भाषेत उपलब्ध. कायदेशीर तांत्रिक शब्द काढून तुमचे हक्क आणि प्रक्रिया स्पष्टपणे समजून घ्या.",
       placeholder: "तुमची कायदेशीर विचारणा टाइप करा....",
@@ -234,6 +259,31 @@ export const translations = {
     actions: {
       copy: "कॉपी करा",
       speak: "ऐका"
+    },
+    auth: {
+      login: "लॉगिन",
+      welcomeBack: "न्यायसाथी मध्ये आपले स्वागत आहे",
+      email: "ईमेल पत्ता",
+      password: "पासवर्ड",
+      noAccount: "खाते नाही?",
+      createHere: "येथे तयार करा",
+      whoAreYou: "तुम्ही कोण आहात?",
+      chooseType: "सुरुवात करण्यासाठी तुमच्या खात्याचा प्रकार निवडा.",
+      citizen: "नागरिक",
+      lawyer: "वकील",
+      alreadyAccount: "आधीच खाते आहे?",
+      loginHere: "येथे लॉगिन करा",
+      createCitizen: "नागरिक खाते तयार करा",
+      joinNyaySathi: "कायदेशीर मदतीसाठी न्यायसाथी मध्ये सामील व्हा.",
+      rePassword: "पासवर्डची पुष्टी करा",
+      createAccount: "खाते तयार करा",
+      createLawyer: "वकील म्हणून नोंदणी करा",
+      registerLawyer: "आमच्या कायदेशीर व्यावसायिकांच्या नेटवर्कमध्ये सामील व्हा.",
+      fullName: "पूर्ण नाव",
+      domain: "कायदेशीर क्षेत्र",
+      lawyerId: "बार कौन्सिल आयडी",
+      location: "तुमचे ठिकाण",
+      fetching: "ठिकाण शोधत आहे..."
     }
   },
   Hindi: {
@@ -248,18 +298,11 @@ export const translations = {
       login: "लॉगिन"
     },
     hero: {
-      title: "न्याय अब",
+      title: "न्याय अब पहुंच में।",
       reach: "पहुंच में।",
       subtitle: "जटिल कानूनी जानकारी को सरल, समझने योग्य भाषा में उपलब्ध। कानूनी शब्दावली के बिना अपने अधिकारों और प्रक्रियाओं को स्पष्ट रूप से समझें।",
       placeholder: "अपनी कानूनी पूछताछ टाइप करें....",
       footer: "उपयोग के लिए नि:शुल्क। आपकी बातचीत निजी है।"
-    },
-    domains: {
-      ipc: "IPC विशेषज्ञ",
-      family: "पारिवारिक कानून",
-      tax: "टैक्स कोड",
-      civil: "दीवानी कानून",
-      criminal: "आपराधिक कानून"
     },
     about: {
       heading: "भारतीय कानून के हर क्षेत्र को कवर करता है",
@@ -351,6 +394,31 @@ export const translations = {
     actions: {
       copy: "कॉपी करें",
       speak: "सुनें"
+    },
+    auth: {
+      login: "लॉगिन",
+      welcomeBack: "न्यायसाथी में आपका स्वागत है",
+      email: "ईमेल पता",
+      password: "पासवर्ड",
+      noAccount: "खाता नहीं है?",
+      createHere: "यहाँ बनाएँ",
+      whoAreYou: "आप कौन हैं?",
+      chooseType: "शुरू करने के लिए अपने खाते का प्रकार चुनें।",
+      citizen: "नागरिक",
+      lawyer: "वकील",
+      alreadyAccount: "पहले से ही खाता है?",
+      loginHere: "यहाँ लॉगिन करें",
+      createCitizen: "नागरिक खाता बनाएँ",
+      joinNyaySathi: "कानूनी सहायता के लिए न्यायसाथी में शामिल हों।",
+      rePassword: "पासवर्ड की पुष्टि करें",
+      createAccount: "खाता बनाएँ",
+      createLawyer: "वकील के रूप में पंजीकरण करें",
+      registerLawyer: "हमारे कानूनी पेशेवरों के नेटवर्क में शामिल हों।",
+      fullName: "पूर्ण नाव",
+      domain: "कानूनी क्षेत्र",
+      lawyerId: "बार काउंसिल आईडी",
+      location: "आपका स्थान",
+      fetching: "स्थान प्राप्त कर रहा है..."
     }
   }
 };

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -12,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { User, Briefcase, Mail, Lock, MapPin, UserCheck, ShieldCheck } from "lucide-react";
+import { User, Briefcase, Mail, Lock, MapPin, UserCheck, ShieldCheck, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from '@/context/language-context';
 
@@ -43,7 +44,6 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
           setLocation(`${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`);
         },
         () => {
-          // Gracefully handle location error
           setLocation("Location access denied");
         }
       );
@@ -53,8 +53,15 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onOpenChange(false);
-    // Directly move to dashboard, skipping the welcome page
     router.push('/dashboard');
+  };
+
+  const handleBack = () => {
+    if (view === 'type-selection') {
+      setView('login');
+    } else if (view === 'citizen-signup' || view === 'lawyer-signup') {
+      setView('type-selection');
+    }
   };
 
   return (
@@ -63,7 +70,17 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
         "p-0 overflow-hidden border-border bg-background shadow-2xl transition-all duration-300 ease-in-out",
         view === 'lawyer-signup' ? "sm:max-w-[650px]" : "sm:max-w-[450px]"
       )}>
-        <div className="p-8">
+        <div className="p-8 relative">
+          {/* Back Button */}
+          {view !== 'login' && (
+            <button 
+              onClick={handleBack}
+              className="absolute left-6 top-6 p-2 rounded-full hover:bg-muted text-muted-foreground transition-colors"
+            >
+              <ArrowLeft className="size-5" />
+            </button>
+          )}
+
           {view === 'login' && (
             <div className="space-y-6 animate-in fade-in zoom-in duration-300">
               <DialogHeader>
@@ -106,7 +123,7 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
           )}
 
           {view === 'type-selection' && (
-            <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-300 pt-8">
               <DialogHeader>
                 <DialogTitle className="text-3xl font-bold tracking-tight text-center">{t('auth.whoAreYou')}</DialogTitle>
                 <DialogDescription className="text-center text-muted-foreground">
@@ -145,7 +162,7 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
           )}
 
           {view === 'citizen-signup' && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-300">
+            <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-300 pt-8">
               <DialogHeader>
                 <DialogTitle className="text-3xl font-bold tracking-tight">{t('auth.createCitizen')}</DialogTitle>
                 <DialogDescription className="text-muted-foreground">
@@ -193,7 +210,7 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
           )}
 
           {view === 'lawyer-signup' && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-300 max-h-[80vh] overflow-y-auto pr-2 custom-scrollbar">
+            <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-300 max-h-[80vh] overflow-y-auto pr-2 custom-scrollbar pt-8">
               <DialogHeader>
                 <DialogTitle className="text-3xl font-bold tracking-tight">{t('auth.createLawyer')}</DialogTitle>
                 <DialogDescription className="text-muted-foreground">
