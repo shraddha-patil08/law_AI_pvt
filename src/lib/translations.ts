@@ -14,8 +14,8 @@ export const translations = {
       login: "Login"
     },
     hero: {
-      title: "Justice within reach.",
-      reach: "reach.",
+      title: "Complex laws made",
+      reach: "simple.",
       subtitle: "Simplifying complex legal information into easy, understandable language. Understand your rights and procedures clearly without the jargon.",
       placeholder: "Type your legal query....",
       footer: "Free to use. Your conversations are private."
@@ -156,8 +156,8 @@ export const translations = {
       login: "लॉगिन"
     },
     hero: {
-      title: "न्याय आता सहज शक्य.",
-      reach: "सहज शक्य.",
+      title: "क्लिष्ट कायदे आता",
+      reach: "सोपे.",
       subtitle: "क्लिष्ट कायदेशीर माहिती सोप्या, समजण्यायोग्य भाषेत उपलब्ध. कायदेशीर तांत्रिक शब्द काढून तुमचे हक्क आणि प्रक्रिया स्पष्टपणे समजून घ्या.",
       placeholder: "तुमची कायदेशीर विचारणा टाइप करा....",
       footer: "वापरण्यासाठी विनामूल्य. तुमचे संभाषण खाजगी आहेत."
@@ -298,8 +298,8 @@ export const translations = {
       login: "लॉगिन"
     },
     hero: {
-      title: "न्याय अब पहुंच में।",
-      reach: "पहुंच में।",
+      title: "जटिल कानून अब",
+      reach: "सरल।",
       subtitle: "जटिल कानूनी जानकारी को सरल, समझने योग्य भाषा में उपलब्ध। कानूनी शब्दावली के बिना अपने अधिकारों और प्रक्रियाओं को स्पष्ट रूप से समझें।",
       placeholder: "अपनी कानूनी पूछताछ टाइप करें....",
       footer: "उपयोग के लिए नि:शुल्क। आपकी बातचीत निजी है।"
