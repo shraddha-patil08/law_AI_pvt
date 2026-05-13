@@ -2,6 +2,10 @@ export type Language = 'English' | 'Marathi' | 'Hindi';
 
 export const translations = {
   English: {
+    brand: {
+      first: "Nyay",
+      second: "Sathi"
+    },
     nav: {
       about: "About Us",
       features: "Features",
@@ -135,6 +139,10 @@ export const translations = {
     }
   },
   Marathi: {
+    brand: {
+      first: "न्याय",
+      second: "साथी"
+    },
     nav: {
       about: "आमच्याबद्दल",
       features: "वैशिष्ट्ये",
@@ -268,6 +276,10 @@ export const translations = {
     }
   },
   Hindi: {
+    brand: {
+      first: "न्याय",
+      second: "साथी"
+    },
     nav: {
       about: "हमारे बारे में",
       features: "विशेषताएं",
@@ -378,7 +390,7 @@ export const translations = {
       login: "लॉगिन",
       welcomeBack: "न्यायसाथी में आपका स्वागत है।",
       email: "ईमेल आईडी",
-      password: "पासवर्ड",
+      password: "password",
       noAccount: "खाता नहीं है?",
       createHere: "यहाँ खाता बनाएँ",
       whoAreYou: "आप कौन हैं?",

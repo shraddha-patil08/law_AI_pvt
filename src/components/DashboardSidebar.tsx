@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -71,7 +70,9 @@ export function DashboardSidebar() {
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-2 mb-6 cursor-pointer" onClick={() => router.push('/')}>
           <Scale className="size-6 text-primary" />
-          <span className="text-xl font-bold tracking-tight">Nyay<span className="text-primary">Sathi</span></span>
+          <span className="text-xl font-bold tracking-tight">
+            {t('brand.first')}<span className="text-primary">{t('brand.second')}</span>
+          </span>
         </div>
         
         {/* Language Selector */}

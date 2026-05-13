@@ -169,7 +169,9 @@ export default function LandingPage() {
         <div className="container mx-auto px-8 md:px-32 lg:px-48 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2 group">
             <Scale className="size-8 text-primary group-hover:rotate-12 transition-transform" />
-            <h1 className="text-2xl font-bold tracking-tight">Nyay<span className="text-primary">Sathi</span></h1>
+            <h1 className="text-2xl font-bold tracking-tight">
+              {t('brand.first')}<span className="text-primary">{t('brand.second')}</span>
+            </h1>
           </Link>
           
           <nav className="hidden md:flex items-center gap-10">
@@ -447,7 +449,7 @@ export default function LandingPage() {
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <Scale className="size-8 text-primary" />
-                  <span className="text-2xl font-bold">Nyay<span className="text-primary">Sathi</span></span>
+                  <span className="text-2xl font-bold">{t('brand.first')}<span className="text-primary">{t('brand.second')}</span></span>
                 </div>
                 <p className="text-sm text-muted-foreground font-light max-w-xs leading-relaxed">
                   {t('footer.tagline')}
