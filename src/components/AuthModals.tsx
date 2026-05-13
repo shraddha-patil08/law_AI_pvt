@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -54,7 +53,8 @@ export function AuthModals({ isOpen, onOpenChange, defaultView = 'login' }: Auth
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onOpenChange(false);
-    router.push('/welcome');
+    // Directly move to dashboard, skipping the welcome page
+    router.push('/dashboard');
   };
 
   return (
