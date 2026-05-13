@@ -1,3 +1,4 @@
+
 export type Language = 'English' | 'Marathi' | 'Hindi';
 
 export const translations = {
@@ -13,9 +14,9 @@ export const translations = {
       login: "Login"
     },
     hero: {
-      title: "Complex laws made",
-      reach: "simple.",
-      subtitle: "Instant, easy-to-understand legal guidance on Indian laws. We break down the jargon to help you understand your rights and procedures clearly.",
+      title: "Justice within",
+      reach: "reach.",
+      subtitle: "Simplifying complex legal information into easy, understandable language. Understand your rights and procedures clearly without the jargon.",
       placeholder: "Type your legal query....",
       footer: "Free to use. Your conversations are private."
     },
@@ -113,30 +114,9 @@ export const translations = {
       expert: "Expert",
       allDomains: "All Domains"
     },
-    auth: {
-      login: "Login",
-      welcomeBack: "Welcome back to NyaySathi.",
-      email: "Email ID",
-      password: "Password",
-      noAccount: "Don't have an account?",
-      createHere: "Create account here",
-      whoAreYou: "Who are you?",
-      chooseType: "Choose your account type to continue",
-      citizen: "Citizen",
-      lawyer: "Lawyer",
-      createCitizen: "Create Citizen Account",
-      joinNyaySathi: "Join NyaySathi for instant legal guidance.",
-      rePassword: "Re-enter Password",
-      createAccount: "Create Account",
-      alreadyAccount: "Already have an account?",
-      loginHere: "Login here",
-      createLawyer: "Create Lawyer Account",
-      registerLawyer: "Register as a verified legal professional.",
-      fullName: "Full Name",
-      domain: "Domain",
-      lawyerId: "Lawyer ID",
-      location: "Location",
-      fetching: "Fetching coordinates..."
+    actions: {
+      copy: "Copy",
+      speak: "Speak"
     }
   },
   Marathi: {
@@ -151,9 +131,9 @@ export const translations = {
       login: "लॉगिन"
     },
     hero: {
-      title: "क्लिष्ट कायदे आता",
-      reach: "सोपे.",
-      subtitle: "भारतीय कायद्यांचे सोपे आणि स्पष्ट मार्गदर्शन. आम्ही कायदेशीर तांत्रिक शब्द काढून टाकतो जेणेकरून तुम्हाला तुमचे हक्क आणि प्रक्रिया स्पष्टपणे समजतील.",
+      title: "न्याय आता",
+      reach: "सहज शक्य.",
+      subtitle: "क्लिष्ट कायदेशीर माहिती सोप्या, समजण्यायोग्य भाषेत उपलब्ध. कायदेशीर तांत्रिक शब्द काढून तुमचे हक्क आणि प्रक्रिया स्पष्टपणे समजून घ्या.",
       placeholder: "तुमची कायदेशीर विचारणा टाइप करा....",
       footer: "वापरण्यासाठी विनामूल्य. तुमचे संभाषण खाजगी आहेत."
     },
@@ -224,7 +204,7 @@ export const translations = {
       placeholder: "तुमची कायदेशीर विचारणा टाइप करा...."
     },
     sidebar: {
-      searchLawyer: "वकील शोधा",
+      searchLawyer: "वकिल शोधा",
       chat: "चॅट",
       newChat: "नवीन चॅट",
       history: "चॅट इतिहास",
@@ -251,30 +231,9 @@ export const translations = {
       expert: "तज्ञ",
       allDomains: "सर्व डोमेन"
     },
-    auth: {
-      login: "लॉगिन",
-      welcomeBack: "न्यायसाथी मध्ये आपले स्वागत आहे.",
-      email: "ईमेल आयडी",
-      password: "पासवर्ड",
-      noAccount: "खाते नाही का?",
-      createHere: "येथे खाते तयार करा",
-      whoAreYou: "आपण कोण आहात?",
-      chooseType: "सुरू ठेवण्यासाठी तुमचा खाते प्रकार निवडा",
-      citizen: "नागरिक",
-      lawyer: "वकील",
-      createCitizen: "नागरिक खाते तयार करा",
-      joinNyaySathi: "त्वरित कायदेशीर मार्गदर्शनासाठी न्यायसाथी मध्ये सामील व्हा.",
-      rePassword: "पासवर्ड पुन्हा प्रविष्ट करा",
-      createAccount: "खाते तयार करा",
-      alreadyAccount: "आधीच खाते आहे का?",
-      loginHere: "येथे लॉगिन करा",
-      createLawyer: "वकील खाते तयार करा",
-      registerLawyer: "सत्यापित कायदेशीर व्यावसायिक म्हणून नोंदणी करा.",
-      fullName: "पूर्ण नाव",
-      domain: "डोमेन",
-      lawyerId: "वकील आयडी",
-      location: "स्थान",
-      fetching: "स्थान मिळवत आहे..."
+    actions: {
+      copy: "कॉपी करा",
+      speak: "ऐका"
     }
   },
   Hindi: {
@@ -289,9 +248,9 @@ export const translations = {
       login: "लॉगिन"
     },
     hero: {
-      title: "जटिल कानून अब हुए",
-      reach: "आसान।",
-      subtitle: "भारतीय कानूनों का सरल और स्पष्ट मार्गदर्शन। हम जटिल कानूनी भाषा को सरल बनाते हैं ताकि आप अपने अधिकारों को आसानी से समझ सकें।",
+      title: "न्याय अब",
+      reach: "पहुंच में।",
+      subtitle: "जटिल कानूनी जानकारी को सरल, समझने योग्य भाषा में उपलब्ध। कानूनी शब्दावली के बिना अपने अधिकारों और प्रक्रियाओं को स्पष्ट रूप से समझें।",
       placeholder: "अपनी कानूनी पूछताछ टाइप करें....",
       footer: "उपयोग के लिए नि:शुल्क। आपकी बातचीत निजी है।"
     },
@@ -389,30 +348,9 @@ export const translations = {
       expert: "विशेषज्ञ",
       allDomains: "सभी डोमेन"
     },
-    auth: {
-      login: "लॉगिन",
-      welcomeBack: "न्यायसाथी में आपका स्वागत है।",
-      email: "ईमेल आईडी",
-      password: "password",
-      noAccount: "खाता नहीं है?",
-      createHere: "यहाँ खाता बनाएँ",
-      whoAreYou: "आप कौन हैं?",
-      chooseType: "जारी रखने के लिए अपना खाता प्रकार चुनें",
-      citizen: "नागरिक",
-      lawyer: "वकील",
-      createCitizen: "नागरिक खाता बनाएँ",
-      joinNyaySathi: "त्वरित कानूनी मार्गदर्शन के लिए न्यायसाथी से जुड़ें।",
-      rePassword: "पासवर्ड दोबारा डालें",
-      createAccount: "खाता बनाएँ",
-      alreadyAccount: "पहले से खाता है?",
-      loginHere: "यहाँ लॉगिन करें",
-      createLawyer: "वकील खाता बनाएँ",
-      registerLawyer: "एक सत्यापित कानूनी पेशेवर के रूप में पंजीकरण करें.",
-      fullName: "पूरी नाम",
-      domain: "डोमेन",
-      lawyerId: "वकील आईडी",
-      location: "स्थान",
-      fetching: "स्थान प्राप्त किया जा रहा है..."
+    actions: {
+      copy: "कॉपी करें",
+      speak: "सुनें"
     }
   }
 };
