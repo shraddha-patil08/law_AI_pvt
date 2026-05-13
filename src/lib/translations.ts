@@ -98,7 +98,8 @@ export const translations = {
       settings: "Settings",
       logout: "Logout",
       darkMode: "Dark Mode",
-      lightMode: "Light Mode"
+      lightMode: "Light Mode",
+      deleteChat: "Delete Chat"
     },
     lawyers: {
       title: "Search nearby lawyers",
@@ -235,7 +236,8 @@ export const translations = {
       settings: "सेटिंग्ज",
       logout: "लॉगआउट",
       darkMode: "डार्क मोड",
-      lightMode: "लाईट मोड"
+      lightMode: "लाईट मोड",
+      deleteChat: "चॅट हटवा"
     },
     lawyers: {
       title: "जवळपासचे वकील शोधा",
@@ -372,7 +374,8 @@ export const translations = {
       settings: "सेटिंग्स",
       logout: "लॉगआउट",
       darkMode: "डार्क मोड",
-      lightMode: "लाइट मोड"
+      lightMode: "लाइट मोड",
+      deleteChat: "चैट हटाएं"
     },
     lawyers: {
       title: "पास के वकील खोजें",

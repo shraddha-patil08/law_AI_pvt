@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -14,6 +13,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarGroupContent,
+  SidebarMenuAction,
 } from "@/components/ui/sidebar";
 import {
   DropdownMenu,
@@ -37,7 +37,9 @@ import {
   Scale,
   Sun,
   Moon,
-  Clock
+  Clock,
+  MoreVertical,
+  Trash2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
@@ -47,7 +49,7 @@ export function DashboardSidebar() {
   const router = useRouter();
   const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
-  const { sessions, currentSessionId, startNewChat, loadSession } = useChat();
+  const { sessions, currentSessionId, startNewChat, loadSession, deleteSession } = useChat();
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
@@ -171,6 +173,24 @@ export function DashboardSidebar() {
                       <Clock className="size-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
                       <span className="truncate text-xs font-light">{session.title}</span>
                     </SidebarMenuButton>
+                    
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <SidebarMenuAction showOnHover>
+                          <MoreVertical className="size-3.5" />
+                          <span className="sr-only">Toggle menu</span>
+                        </SidebarMenuAction>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent side="right" align="start">
+                        <DropdownMenuItem 
+                          className="text-destructive focus:text-destructive gap-2 cursor-pointer"
+                          onClick={() => deleteSession(session.id)}
+                        >
+                          <Trash2 className="size-4" />
+                          <span>{t('sidebar.deleteChat')}</span>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </SidebarMenuItem>
                 ))
               )}

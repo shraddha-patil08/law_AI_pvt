@@ -24,6 +24,7 @@ type ChatContextType = {
   addMessage: (content: string, role: 'user' | 'assistant') => string; // Returns the session ID used
   startNewChat: () => void;
   loadSession: (sessionId: string) => void;
+  deleteSession: (sessionId: string) => void;
   setIsLoading: (loading: boolean) => void;
 };
 
@@ -62,9 +63,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
 
   // Sync sessions to localStorage
   useEffect(() => {
-    if (sessions.length > 0) {
-      localStorage.setItem('nyaysathi_chat_history', JSON.stringify(sessions));
-    }
+    localStorage.setItem('nyaysathi_chat_history', JSON.stringify(sessions));
   }, [sessions]);
 
   const currentSession = sessions.find(s => s.id === currentSessionId);
@@ -78,6 +77,13 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const loadSession = (sessionId: string) => {
     setCurrentSessionId(sessionId);
     currentIdRef.current = sessionId;
+  };
+
+  const deleteSession = (sessionId: string) => {
+    setSessions(prev => prev.filter(s => s.id !== sessionId));
+    if (currentSessionId === sessionId) {
+      startNewChat();
+    }
   };
 
   const addMessage = (content: string, role: 'user' | 'assistant'): string => {
@@ -135,6 +141,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
       addMessage, 
       startNewChat, 
       loadSession,
+      deleteSession,
       setIsLoading
     }}>
       {children}
