@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -13,19 +14,25 @@ import {
   Briefcase,
   Gavel,
   Loader2,
-  User
+  User,
+  Copy,
+  Volume2,
+  Check
 } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { useChat } from "@/context/chat-context";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { aiLegalChatGuidance } from '@/ai/flows/ai-legal-chat-guidance-flow';
+import { useToast } from "@/hooks/use-toast";
 
 export default function DashboardPage() {
   const { t, language } = useLanguage();
   const { messages, addMessage, isLoading, setIsLoading } = useChat();
+  const { toast } = useToast();
   const [query, setQuery] = useState("");
   const [mounted, setMounted] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,24 +51,62 @@ export default function DashboardPage() {
     const userQuery = query.trim();
     setQuery("");
     
-    // Add User Message - this handles session creation if needed
     addMessage(userQuery, 'user');
     setIsLoading(true);
 
     try {
-      // Call AI Flow
+      // Force response in the website's current selected language
       const response = await aiLegalChatGuidance({
         query: userQuery,
         language: language as 'English' | 'Marathi' | 'Hindi'
       });
 
-      // Add Assistant Message - this will append to the current active session
       addMessage(response.legalAdvice, 'assistant');
     } catch (error) {
       addMessage("I apologize, but I encountered an error processing your request. Please try again.", 'assistant');
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleCopy = (text: string, id: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    toast({
+      description: "Copied to clipboard",
+    });
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const handleSpeak = (text: string) => {
+    if (!window.speechSynthesis) {
+      toast({
+        variant: "destructive",
+        description: "Text-to-speech is not supported in your browser.",
+      });
+      return;
+    }
+
+    // Cancel any ongoing speech
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    
+    // Map language to BCP 47 codes
+    const langCodes: Record<string, string> = {
+      'English': 'en-IN',
+      'Hindi': 'hi-IN',
+      'Marathi': 'mr-IN'
+    };
+    
+    utterance.lang = langCodes[language] || 'en-IN';
+    
+    // Try to find a matching voice
+    const voices = window.speechSynthesis.getVoices();
+    const voice = voices.find(v => v.lang.startsWith(utterance.lang));
+    if (voice) utterance.voice = voice;
+
+    window.speechSynthesis.speak(utterance);
   };
 
   if (!mounted) return null;
@@ -80,7 +125,6 @@ export default function DashboardPage() {
             <ScrollArea className="h-full w-full px-6 md:px-10 py-6">
               <div className="max-w-4xl mx-auto w-full flex flex-col gap-6">
                 
-                {/* Welcome Message - Disappears after first message */}
                 {!isChatStarted && (
                   <div className="flex flex-col items-center justify-center min-h-[60vh] text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
                     <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
@@ -92,7 +136,6 @@ export default function DashboardPage() {
                   </div>
                 )}
 
-                {/* Chat Bubbles */}
                 {messages.map((msg) => (
                   <div 
                     key={msg.id}
@@ -112,13 +155,41 @@ export default function DashboardPage() {
                         {msg.role === 'user' ? <User className="size-4 text-white" /> : <Scale className="size-4 text-primary" />}
                       </div>
                       
-                      <div className={cn(
-                        "p-4 rounded-2xl text-sm leading-relaxed shadow-sm whitespace-pre-wrap",
-                        msg.role === 'user' 
-                          ? "bg-primary text-white rounded-tr-none" 
-                          : "bg-muted border border-border text-foreground rounded-tl-none"
-                      )}>
-                        {msg.content}
+                      <div className="flex flex-col">
+                        <div className={cn(
+                          "p-4 rounded-2xl text-sm leading-relaxed shadow-sm whitespace-pre-wrap",
+                          msg.role === 'user' 
+                            ? "bg-primary text-white rounded-tr-none" 
+                            : "bg-muted border border-border text-foreground rounded-tl-none"
+                        )}>
+                          {msg.content}
+                        </div>
+                        
+                        {/* Message Actions - Copy & Speech */}
+                        {msg.role === 'assistant' && (
+                          <div className="flex items-center gap-2 mt-2 ml-1">
+                            <button 
+                              onClick={() => handleCopy(msg.content, msg.id)}
+                              className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground transition-colors group flex items-center gap-1.5"
+                              title="Copy text"
+                            >
+                              {copiedId === msg.id ? (
+                                <Check className="size-3.5 text-green-500" />
+                              ) : (
+                                <Copy className="size-3.5 group-hover:text-primary" />
+                              )}
+                              <span className="text-[10px] uppercase font-bold tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">Copy</span>
+                            </button>
+                            <button 
+                              onClick={() => handleSpeak(msg.content)}
+                              className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground transition-colors group flex items-center gap-1.5"
+                              title="Listen"
+                            >
+                              <Volume2 className="size-3.5 group-hover:text-primary" />
+                              <span className="text-[10px] uppercase font-bold tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity">Speak</span>
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -174,7 +245,6 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              {/* Legal Domain Badges - Only show if no chat started */}
               {!isChatStarted && (
                 <div className="flex flex-wrap justify-center gap-3 md:gap-4">
                   {[
