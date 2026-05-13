@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -17,6 +16,7 @@ import {
   User,
   Copy,
   Volume2,
+  VolumeX,
   Check
 } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
@@ -33,6 +33,7 @@ export default function DashboardPage() {
   const [query, setQuery] = useState("");
   const [mounted, setMounted] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,6 +45,15 @@ export default function DashboardPage() {
       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isLoading]);
+
+  // Handle canceling speech on unmount
+  useEffect(() => {
+    return () => {
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
 
   const handleSendMessage = async () => {
     if (!query.trim() || isLoading) return;
@@ -80,12 +90,19 @@ export default function DashboardPage() {
     }
   };
 
-  const handleSpeak = (text: string) => {
+  const handleSpeak = (text: string, msgId: string) => {
     if (typeof window === 'undefined' || !window.speechSynthesis) {
       toast({
         variant: "destructive",
         description: "Text-to-speech is not supported in your browser.",
       });
+      return;
+    }
+
+    // If already speaking this message, stop it
+    if (speakingMsgId === msgId) {
+      window.speechSynthesis.cancel();
+      setSpeakingMsgId(null);
       return;
     }
 
@@ -107,6 +124,11 @@ export default function DashboardPage() {
     const voices = window.speechSynthesis.getVoices();
     const voice = voices.find(v => v.lang.startsWith(utterance.lang));
     if (voice) utterance.voice = voice;
+
+    // Track speech state
+    utterance.onstart = () => setSpeakingMsgId(msgId);
+    utterance.onend = () => setSpeakingMsgId(null);
+    utterance.onerror = () => setSpeakingMsgId(null);
 
     window.speechSynthesis.speak(utterance);
   };
@@ -182,11 +204,15 @@ export default function DashboardPage() {
                               )}
                             </button>
                             <button 
-                              onClick={() => handleSpeak(msg.content)}
+                              onClick={() => handleSpeak(msg.content, msg.id)}
                               className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground transition-all flex items-center justify-center"
                               title={t('actions.speak')}
                             >
-                              <Volume2 className="size-3.5 hover:text-primary transition-colors" />
+                              {speakingMsgId === msg.id ? (
+                                <VolumeX className="size-3.5 text-primary animate-pulse" />
+                              ) : (
+                                <Volume2 className="size-3.5 hover:text-primary transition-colors" />
+                              )}
                             </button>
                           </div>
                         )}
